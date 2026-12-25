@@ -205,7 +205,10 @@ def main() -> int:
             build.append("--drop-zip")
         run(*build)
         run("tools/make_catalog.py", "--data-dir", str(a.work / "publish"))
-        run("tools/thumbnail_density.py", "--data-dir", str(a.work / "publish"))
+        try:
+            run("tools/thumbnail_density.py", "--data-dir", str(a.work / "publish"))
+        except subprocess.CalledProcessError:
+            print("density thumbnail render failed; the previous thumbnail stays")
         if not only_rasters and chiitiler_up(a.port):
             try:
                 run("tools/thumbnail.py", "--data-dir", str(a.work / "publish"),

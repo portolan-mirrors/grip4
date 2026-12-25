@@ -79,7 +79,7 @@ quotation that the publisher's texts in `<work>/raw` do not contain.
 ```bash
 uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt 'rashid>=0.5.2,<0.6.0' pyflakes
 npm install --global stac-node-validator@2.0.0
-# also needs gpio (uv tool install geoparquet-io==1.8.0) and tippecanoe 2.82 on PATH,
+# also needs gpio (uv tool install geoparquet-io==1.8.0), tippecanoe 2.82 and gdalwarp (gdal-bin) on PATH,
 # and a chiitiler server for the roads thumbnail (see tools/thumbnail.py)
 export PATH="$PWD/.venv/bin:$PATH"
 python tools/sync.py --work ../grip4-work --force --host pbl   # download 2.3 GB and rebuild, ~45 min

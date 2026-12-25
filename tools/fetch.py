@@ -135,8 +135,6 @@ def download(rec: dict, work: Path, docs_only: bool = False, host: str = "zenodo
     fragile host). Records the sha256 of each file in rec["files"][key]["sha256"].
     """
     keys = [grip.ATTRIBUTE_XLSX] if docs_only else grip.wanted_files()
-    if host == "pbl":
-        keys = [k for k in keys if k != grip.ATTRIBUTE_XLSX]  # Zenodo only
     if reverse:
         keys.reverse()
     out = {}
@@ -144,7 +142,9 @@ def download(rec: dict, work: Path, docs_only: bool = False, host: str = "zenodo
         if key not in rec["files"]:
             raise SystemExit(f"record {rec['record_id']} has no file {key}")
         out[key] = download_file(rec["record_id"], key, work / "raw" / key,
-                                 rec["files"][key]["checksum"], host)
+                                 rec["files"][key]["checksum"],
+                                 # the PBL portal does not serve the code list
+                                 "zenodo" if key == grip.ATTRIBUTE_XLSX else host)
         rec["files"][key]["sha256"] = sha256_file(out[key])
         time.sleep(2)  # serial and spaced
     # The texts the catalog quotes, for tests/test_quotes.py: the record's

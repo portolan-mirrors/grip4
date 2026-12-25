@@ -685,7 +685,7 @@ def density_item(iid: str, r: dict, rec: dict, synced: str) -> dict:
     }
 
 
-def density_styles(rep: dict) -> tuple[dict, dict]:
+def density_styles(rep: dict, rec: dict) -> tuple[dict, dict]:
     overviews, styles = {}, {}
     classes = "; ".join(f"{c['label']} {c['color']}" for c in grip.DENSITY_CLASSES)
     for stem, (iid, title) in grip.DENSITY.items():
@@ -700,7 +700,7 @@ def density_styles(rep: dict) -> tuple[dict, dict]:
                             "values from the item's data asset. Built by "
                             "tools/build_data.py."),
             "file:size": ov["file:size"], "file:checksum": ov["file:checksum"],
-            "datetime": "2018-05-23T00:00:00Z",
+            "datetime": iso(rec["publication_date"]),
             "proj:code": "EPSG:4326", "proj:shape": [2160, 4320],
             "proj:transform": [1 / 12, 0.0, -180.0, 0.0, -1 / 12, 90.0],
             "bands": [{"name": n, "data_type": "uint8"} for n in ("red", "green", "blue", "alpha")]}
@@ -733,7 +733,7 @@ def density_styles(rep: dict) -> tuple[dict, dict]:
 
 def density_collection(rep: dict, up: dict, items: list[dict], mirror: dict) -> dict:
     rec = up["record"]
-    overviews, styles = density_styles(rep)
+    overviews, styles = density_styles(rep, rec)
     assets = {
         "items": {"href": "./items.parquet", "type": PARQUET,
                   "title": "Item index (stac-geoparquet)",
@@ -779,7 +779,7 @@ def density_collection(rep: dict, up: dict, items: list[dict], mirror: dict) -> 
             "checked against the md5 Zenodo lists. tools/build_data.py checks that every grid "
             "is 4320 x 2160 cells of 5 arc-minutes from -180, 90, that the land area grid is "
             "the same in every zip, and that the total grid equals the sum of the five type "
-            "grids; it writes each grid as a COG (rasterio, DEFLATE, 512 px tiles, average "
+            "grids within 5 m/km² in every cell; it writes each grid as a COG (rasterio, DEFLATE, 512 px tiles, average "
             "overviews, band statistics) without changing a value, and an RGBA overview in "
             "the publisher's density classes (from `GRIP4_density_m_km2.lyr`: 0 - 10, 10 - "
             "100, 100 - 250, 250 - 1,000, > 1000 m/km²; colours chosen by this mirror)."),

@@ -117,7 +117,7 @@ jobs:
         if: steps.probe.outputs.due == 'true' && inputs.dry_run != true
         run: |
           python -m pip install uv && uv tool install --python 3.12 geoparquet-io==1.8.0
-          sudo apt-get update -q && sudo apt-get install -y -q build-essential libsqlite3-dev zlib1g-dev
+          sudo apt-get update -q && sudo apt-get install -y -q build-essential libsqlite3-dev zlib1g-dev gdal-bin
           # v2.82.0 has no tag upstream (the newest tag is 2.79.0); pin its commit.
           git clone -q https://github.com/felt/tippecanoe /tmp/tippecanoe
           git -C /tmp/tippecanoe checkout -q a888304b19cf1ed144341a8218a9421f47248d4e

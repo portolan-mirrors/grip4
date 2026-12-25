@@ -33,8 +33,8 @@ code list; the row count of each written file equals the count read.
 Density grids. Each ASCII grid becomes a COG (DEFLATE, 512 px tiles,
 internal overviews by averaging; the data type and the -9999 nodata are
 kept). Guards: the grid is 4320 x 2160 cells of 5 arc-minutes from -180,-90;
-the total grid is the sum of the five type grids within one unit per cell
-wherever all six have a value.
+the total grid is the sum of the five type grids within 5 m/km2 in every
+cell where all six have a value (GRIP4: at most 2).
 """
 from __future__ import annotations
 
@@ -112,22 +112,42 @@ def q(path: Path) -> str:
 
 # ------------------------------------------------------------------ extract
 
+def zip_md5(path: Path) -> str:
+    h = hashlib.md5()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 22), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def extract_fresh(zpath: Path, dest: Path, members: list[str]) -> None:
+    """Extract members of zpath into dest, reusing dest only when a marker
+    records the md5 of this very zip; otherwise clear dest first, so a
+    replaced zip never leaves old files behind."""
+    marker = dest / ".source-md5"
+    md5 = zip_md5(zpath)
+    if marker.exists() and marker.read_text().strip() == md5 \
+            and all((dest / m).exists() for m in members):
+        return
+    shutil.rmtree(dest, ignore_errors=True)
+    dest.mkdir(parents=True)
+    with zipfile.ZipFile(zpath) as z:
+        z.extractall(dest, members)
+    marker.write_text(md5 + "\n")
+
+
 def extract_region(work: Path, n: int, drop_zip: bool) -> Path:
     """The file geodatabase of region n, extracted under <work>/extract."""
     zpath = work / "raw" / grip.region_zip(n)
     dest = work / "extract" / f"region{n}"
-    gdb = dest / f"GRIP4_region{n}.gdb"
     with zipfile.ZipFile(zpath) as z:
         members = [m for m in z.namelist() if m.startswith(f"GRIP4_region{n}.gdb/")]
-        if not members:
-            raise SystemExit(f"{zpath.name} has no GRIP4_region{n}.gdb")
-        sizes = {m: z.getinfo(m).file_size for m in members}
-        if not all((dest / m).exists() and (dest / m).stat().st_size == s
-                   for m, s in sizes.items()):
-            z.extractall(dest, members)
+    if not members:
+        raise SystemExit(f"{zpath.name} has no GRIP4_region{n}.gdb")
+    extract_fresh(zpath, dest, members)
     if drop_zip:
         zpath.unlink()
-    return gdb
+    return dest / f"GRIP4_region{n}.gdb"
 
 
 def extract_density(work: Path, stem: str) -> dict[str, Path]:
@@ -142,12 +162,9 @@ def extract_density(work: Path, stem: str) -> dict[str, Path]:
                 out["density"] = dest / m
             elif low == "grip4_area_land_km2.asc":
                 out["land"] = dest / m
-            else:
-                continue
-            if not (dest / m).exists() or (dest / m).stat().st_size != z.getinfo(m).file_size:
-                z.extract(m, dest)
     if "density" not in out:
         raise SystemExit(f"{zpath.name} has no grip4_{stem}_dens_m_km2.asc")
+    extract_fresh(zpath, dest, [p.name for p in out.values()])
     return out
 
 
@@ -336,7 +353,8 @@ def to_cog(src: Path, dst: Path) -> dict:
 
 
 def sum_guard(paths: dict[str, Path]) -> dict:
-    """The total grid equals the sum of the five type grids, cell by cell."""
+    """The total grid equals the sum of the five type grids within 5 m/km2, in
+    every cell where all six grids have a value."""
     import numpy as np
     import rasterio
 
@@ -352,7 +370,7 @@ def sum_guard(paths: dict[str, Path]) -> dict:
     parts = sum(a.filled(0) for a in types)[~mask]
     diff = np.abs(total - parts)
     off = int((diff > 5).sum())
-    if off > total.size * 0.001:
+    if off:
         raise SystemExit(f"guard: the total grid differs from the sum of the type grids by "
                          f"more than 5 m/km2 in {off} of {total.size} cells")
     return {"cells_compared": int(total.size), "cells_over_5": off,

@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import fetch  # noqa: E402
 import grip  # noqa: E402
 import sync  # noqa: E402
 
@@ -69,4 +70,43 @@ check("code list: formula codes are evaluated (GP_RRG 11 to 25)",
       and codes["codes"]["gp_rrg"].get("25") == "Greenland")
 check("code list: OpenStreetMap is source 54",
       codes["codes"]["gp_rsi"]["54"]["label"] == "OpenStreetmap (OSM)")
+
+
+def fake_download(host: str) -> tuple[dict, dict]:
+    """Run fetch.download with the network stubbed; returns (hosts per key, record)."""
+    import contextlib
+    import io
+    import tempfile
+
+    seen: dict[str, str] = {}
+    saved = (fetch.download_file, fetch.sha256_file, fetch.get_json, fetch._open, fetch.time.sleep)
+
+    def dl(record_id, key, dest, md5, h="zenodo"):
+        seen[key] = h
+        return dest
+
+    fetch.download_file = dl
+    fetch.sha256_file = lambda p: "0" * 64
+    fetch.get_json = lambda url: {"metadata": {"description": ""}}
+    fetch._open = lambda url, timeout=120: contextlib.nullcontext(io.BytesIO(b""))
+    fetch.time.sleep = lambda s: None
+    try:
+        r = rec("1")
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "raw").mkdir()
+            fetch.download(r, Path(d), host=host)
+    finally:
+        (fetch.download_file, fetch.sha256_file, fetch.get_json, fetch._open,
+         fetch.time.sleep) = saved
+    return seen, r
+
+
+for host in ("zenodo", "pbl"):
+    seen, r = fake_download(host)
+    check(f"--host {host}: every file read is fetched and gets a sha256",
+          set(seen) == set(grip.wanted_files())
+          and all("sha256" in r["files"][k] for k in grip.wanted_files()))
+    check(f"--host {host}: the code list comes from Zenodo, the rest from {host}",
+          seen[grip.ATTRIBUTE_XLSX] == "zenodo"
+          and all(h == host for k, h in seen.items() if k != grip.ATTRIBUTE_XLSX))
 raise SystemExit(1 if fails else 0)
