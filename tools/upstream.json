@@ -1,0 +1,116 @@
+{
+ "record": {
+  "record_id": "6420961",
+  "doi": "10.5281/zenodo.6420961",
+  "version": "Version 4 - 2018",
+  "publication_date": "2018-05-23",
+  "license": "cc-by-4.0",
+  "updated": "2022-04-07T13:49:26.282190+00:00",
+  "files": {
+   "GRIP4_Region4_vector_fgdb.zip": {
+    "size": 811327404,
+    "checksum": "md5:2ae428508708db7a60ca192994186857",
+    "sha256": "81e21793bdb0d4e9e93cf88719bab8ef54371a3d4e6b6803c1faecd841f9c553"
+   },
+   "GRIP4_Region1_vector_shp.zip": {
+    "size": 909111290,
+    "checksum": "md5:24680b88e7f58b973b267ecbc8a02618"
+   },
+   "GRIP4_Region5_vector_fgdb.zip": {
+    "size": 104967102,
+    "checksum": "md5:426c6da68039e3f23cdce91b68803244",
+    "sha256": "288fc9afd843df6d459b70e55c9bba30dd9dae4834d38d1f97640b6dbcd58617"
+   },
+   "GRIP4_density_tp4.zip": {
+    "size": 3030595,
+    "checksum": "md5:4cff3e4a4276a5eafae80702bcd51c91",
+    "sha256": "ee9028c087b831a009508023a6a90fc33dc546f01af7c5c3701d335c5761cd37"
+   },
+   "GRIP4_density_tp1.zip": {
+    "size": 2057941,
+    "checksum": "md5:34d3276b1764e6a51bbec0b034fa0a82",
+    "sha256": "2eb37bafaf616471c2a8ba8e81dd1daa444b53481a692d44e564362b100218f8"
+   },
+   "GRIP4_density_tp2.zip": {
+    "size": 2461057,
+    "checksum": "md5:f624c72fb680ede78acb92d1bf937432",
+    "sha256": "57478b7b7011beb0b4c7f6bcab4a8e6bbf13ae89db9b4e08133759ebb240d34f"
+   },
+   "GRIP4_Region4_vector_shp.zip": {
+    "size": 1233416132,
+    "checksum": "md5:b8789bef5948390fbc29f2865c3d3592"
+   },
+   "GRIP4_global_vector_fgdb.zip": {
+    "size": 2334355294,
+    "checksum": "md5:526db5eb478f4c990e27fcbc471abf4b"
+   },
+   "GRIP4_AttributeDescription.xlsx": {
+    "size": 23947,
+    "checksum": "md5:6b4a44035fc90036398cd9d5fe260d60",
+    "sha256": "38ced93e91000179bd398df7e2d919b234d37c178532a21c12651ecbeb901a51"
+   },
+   "GRIP4_Region5_vector_shp.zip": {
+    "size": 151388975,
+    "checksum": "md5:b5b24101119a53d971835fcb87a79ae2"
+   },
+   "GRIP4_density_tp5.zip": {
+    "size": 2204708,
+    "checksum": "md5:740f28396ae6222302c3f1460c39ade1",
+    "sha256": "6b2a15ca318128a834caff642ebeebc4bafab9c58b2cacd5383eb8a69a1d0250"
+   },
+   "GRIP4_Region6_vector_fgdb.zip": {
+    "size": 450259107,
+    "checksum": "md5:a07ab65dfca03170619b86fc4b65620f",
+    "sha256": "12a0b60056f9e8de9195b9a8d7a748d052ec94d08dc8db5ef98510120ac4d45e"
+   },
+   "GRIP4_Region6_vector_shp.zip": {
+    "size": 710996606,
+    "checksum": "md5:e2f3ec7515284cdc8b812a6a7e76e089"
+   },
+   "GRIP4_Region7_vector_fgdb.zip": {
+    "size": 38337133,
+    "checksum": "md5:5f99a4b3824937277fe663ad3fa1282e",
+    "sha256": "3a44468966be6ef380dd2db39b5436edad76c94ba619694abd220f4fa53e9a70"
+   },
+   "GRIP4_Region7_vector_shp.zip": {
+    "size": 59381772,
+    "checksum": "md5:25e1603fbd505bc6eb06059b2237e670"
+   },
+   "GRIP4_density_tp3.zip": {
+    "size": 2824274,
+    "checksum": "md5:83ba149964551c66c3c10cb49577774f",
+    "sha256": "b0f52abbc2903fd674f53154a564c50c851e73d1a8463958885acf260614e0af"
+   },
+   "GRIP4_Region1_vector_fgdb.zip": {
+    "size": 525425082,
+    "checksum": "md5:18cb99e5e42ee224b6d6a761427c3fc1",
+    "sha256": "64147864a89bc2de7146139228c76bb1d87d7ddb2791c106fd75a2e3cd9aab24"
+   },
+   "GRIP4_Region3_vector_fgdb.zip": {
+    "size": 125308698,
+    "checksum": "md5:6e56b32671e2945ee18deeba9da6596b",
+    "sha256": "086b1b7bc7dc340980a1f9196ca8acb441d8afb60d31ca4c8e1041b9cc87f6ab"
+   },
+   "GRIP4_Region3_vector_shp.zip": {
+    "size": 241722552,
+    "checksum": "md5:7c0c8786a442d26c389865c17acf79b8"
+   },
+   "GRIP4_Region2_vector_shp.zip": {
+    "size": 447324105,
+    "checksum": "md5:02b7eab418d81c141c37d7d619c58b51"
+   },
+   "GRIP4_Region2_vector_fgdb.zip": {
+    "size": 281611204,
+    "checksum": "md5:c9bed54134074a5818e2177eab8727ea",
+    "sha256": "40c28b90aa5ffdeca3e1b71af9de7448ca3f686235861be9558904c3adb368aa"
+   },
+   "GRIP4_density_total.zip": {
+    "size": 3641668,
+    "checksum": "md5:24d3ed5c079f7a898fbc4a5d68be337a",
+    "sha256": "782fe4b609befbb294528d2b7abce212df4d8f883c07775134fe9a6372dae7d9"
+   }
+  }
+ },
+ "checked": "2026-12-25T14:17:58Z",
+ "synced": "2026-12-25T14:17:58Z"
+}

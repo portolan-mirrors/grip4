@@ -1,97 +1,50 @@
-# Portolan Catalog Template
+# GRIP4, the Global Roads Inventory Project: Portolan mirror
 
-A starting point for a [Portolan](https://www.portolan-sdi.org/) catalog whose
-metadata lives in git. Click **Use this template**, work through
-[SETUP.md](SETUP.md), and you have a repository whose CI validates every change
-before it publishes.
+A [Portolan](https://www.portolan-sdi.org/) catalog of [GRIP4](https://www.globio.info/download-grip-dataset), the global roads dataset of PBL Netherlands Environmental Assessment Agency (GLOBIO; Meijer et al. 2018). The publisher harmonised nearly 60 road datasets, OpenStreetMap the largest, into one network with five road types. It ships the roads as zipped file geodatabases and the road density grids as ASCII grids. This mirror holds the roads as Hilbert-sorted GeoParquet, one file per GRIP download region, with PMTiles, styles and a stac-geoparquet item index. It holds the density grids as COGs with overviews.
 
-**`catalog/` is the published catalog.** Everything in it is published.
-Everything outside it never is. That boundary is the whole publish contract,
-and `tools/publish.py` has no flag or config key that widens it.
+- Catalog: <https://data.source.coop/portolan-mirrors/grip4/catalog.json>
+- Hosting page: <https://source.coop/portolan-mirrors/grip4>
+- Data browser: <https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/grip4/catalog.json>
+- Request: [portolan-data#48](https://github.com/portolan-sdi/portolan-data/issues/48)
+- Contact: nissim@radiant.earth
 
-## Three kinds of file
-
-| Kind | Where | Example |
+| Collection | What it holds | Source |
 |---|---|---|
-| Tracked and published | inside `catalog/` | STAC JSON, `README.md`, `AGENTS.md`, thumbnails, logos |
-| Tracked, never published | outside `catalog/` | `tools/`, `tests/`, `docs/`, this README, `catalog.publish.yaml` |
-| Neither | gitignored | GeoParquet, COGs, PMTiles, credentials |
+| `roads` | one row per road feature, seven region items | `GRIP4_Region<n>_vector_fgdb.zip` on [Zenodo record 6420961](https://zenodo.org/records/6420961) |
+| `road-density` | total and per-type road density (m/km²) and land area, 5 arc-minutes | `GRIP4_density_<grid>.zip` on the same record |
 
-The data lives in object storage next to the published metadata. The
-repository references it by URL and never stores it.
+## Quick start
 
-## Layout
+Road length by type in Africa, with DuckDB:
 
-| Path | What it is |
-|---|---|
-| `catalog/` | The published tree, synced 1:1 to object storage |
-| `catalog.publish.yaml` | Where it publishes, and under what public URL |
-| `tools/publish.py` | The sync. Dry run by default |
-| `tools/upload_data.py` | The data upload. Dry run by default |
-| `tests/` | The gates CI runs on every pull request |
-| `docs/conformance.md` | Any validator finding this catalog accepts, and why |
-| `SETUP.md` | The checklist. Delete it when you are done |
-
-## Publish
-
-```bash
-python3 tools/publish.py            # dry run: what would change
-python3 tools/publish.py --confirm  # upload; needs AWS credentials
+```sql
+INSTALL httpfs; LOAD httpfs;
+SELECT GP_RTP, road_type, count(*) AS roads, round(sum(length_m) / 1000) AS km
+FROM read_parquet('https://data.source.coop/portolan-mirrors/grip4/roads/africa/africa.parquet')
+GROUP BY ALL
+ORDER BY GP_RTP;
 ```
 
-It never deletes. Removing a file from `catalog/` does not unpublish it, so
-delete the object yourself if that is what you meant.
+More recipes are in the agent guides: [catalog](catalog/AGENTS.md), [roads](catalog/roads/AGENTS.md), [road density](catalog/road-density/AGENTS.md).
 
-## Upload the data
+## Licence and citation
 
-The data is too large for git, so it lives outside `catalog/`.
-`tools/upload_data.py` carries it to the same bucket prefix. Set `data_dir` in
-`catalog.publish.yaml` to the directory that holds it.
+The publisher states, on the [GLOBIO download page](https://www.globio.info/download-grip-dataset) and in the Zenodo record description: "GRIP4 is provided under a Creative Commons License (CC-0) and is free to use." The Zenodo record's licence field says CC BY 4.0. GRIP4 also includes roads from OpenStreetMap (`GP_RSI` = 54), which are © OpenStreetMap contributors under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). This mirror records `CC0-1.0 AND ODbL-1.0` on the roads and `CC0-1.0` on the density grids. Every collection credits OpenStreetMap contributors in `attribution`.
 
-```bash
-python3 tools/upload_data.py            # dry run: what would change
-python3 tools/upload_data.py --confirm  # upload; needs AWS credentials
-```
+Cite: Meijer, J.R., Huijbregts, M.A.J., Schotten, C.G.J. and Schipper, A.M. (2018): Global patterns of current and future road infrastructure. Environmental Research Letters, 13-064006.
 
-Both scripts share one set of rules. `upload_data.py` imports the sentinel
-guard, the content types, the change detection, and the upload pool from
-`publish.py`. It changes one thing, the directory it walks. Only the suffixes
-in its allow-list upload, so staged scratch files stay out of the bucket.
+The code in this repository is under the license in [LICENSE](LICENSE).
 
-## Test
+## How this mirror stays current
 
-```bash
-python3 tests/run_all.py
-```
+GRIP4 was published in 2018 and has not changed since. A new GRIP release would most likely appear as a new version of the same Zenodo concept record. The [Sync workflow](.github/workflows/sync.yml) runs every Tuesday with no person or agent involved:
 
-| Gate | What it checks |
-|---|---|
-| `test_setup.py` | Template placeholders are all edited, or all untouched |
-| `test_links.py` | Every relative link and asset href resolves |
-| `test_publish.py` | Nothing outside `catalog/` can be uploaded |
-| `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
-| `test_conformance.py` | Portolan conformance, via `rashid` |
+1. **Probe.** `tools/sync.py` makes one request to Zenodo's API for the newest version of concept record 6420960. It compares the record id and the md5 of each file this mirror reads with [`tools/upstream.json`](tools/upstream.json). When nothing moved, the run stops and uploads nothing. It also stops when the record's licence field or its CC-0 statement changes.
+2. **Rebuild.** When a file changed, the job downloads the files serially with backoff and checks their md5. It rebuilds what changed: only the rasters when only density grids moved, otherwise everything. The guards check region membership, ids, geometry types, code-list values, row counts and grid shapes, and that the total grid is the sum of the five type grids. After the guards come the PMTiles, the thumbnails, the metadata and the item indexes. A guard failure stops the run and opens an issue.
+3. **Publish.** The job uploads the data, then the metadata, with the portolan-mirrors org OIDC role (no stored secrets). A separate job commits the new metadata and state to `main`.
 
-Both validator gates fail when their tools are absent. CI installs both.
-For local runs, install them first (Node.js 22.12.0 or newer is required):
+A manual run takes `force` and `dry_run`. The [Docs check](.github/workflows/docs-check.yml) runs each Wednesday. It runs every documented query and claim check against the bucket, runs rashid on the published catalog, and compares the bucket with `main`. It opens an issue when any of them fails.
 
-```bash
-python -m pip install 'rashid>=0.5.2,<0.6.0'
-npm install --global stac-node-validator@2.0.0
-```
+## Working on it
 
-## What this template does not decide
-
-How a published catalog points back at the repository that maintains it. Three
-encodings are in use across real catalogs and none is standardized, so this
-template ships none of them rather than freezing one in by default. The
-tradeoffs are in
-[portolan-spec#145](https://github.com/portolan-sdi/portolan-spec/issues/145)
-and in the
-[git-backed catalogs guidance](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md).
-
-## License
-
-Apache-2.0, covering the tooling in this repository. The data you catalog
-carries its own license, which belongs in `catalog/README.md`.
+See [AGENTS.md](AGENTS.md) for the generators, the rebuild commands and the publish path, and [docs/conformance.md](docs/conformance.md) for the validator gate.
