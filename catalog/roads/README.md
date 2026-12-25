@@ -14,7 +14,7 @@ This mirror holds GRIP4, version `Version 4 - 2018` on Zenodo ([DOI 10.5281/zeno
 
 - Global environmental and biodiversity modelling, the publisher's stated aim: GRIP "is mainly aimed at providing a roads dataset that is easily usable for scientific global environmental and biodiversity modelling projects" (GLOBIO download page).
 - Not for routing: "The dataset is not suitable for navigation." (GLOBIO download page).
-- Repeated geometries: 273,170 rows (1.06 %, 308,100 km) have exactly the same geometry as another row, most of them in `north-america` (187,795) and `middle-east-central-asia` (58,852); 14,005 geometries are in two region files. Summed lengths count them more than once; the [agent guide](../AGENTS.md) shows how to deduplicate. The build counts them at every sync.
+- Repeated geometries: 273,170 rows (1.06 %, 308,100 km) are extra copies of a geometry that another row already has, most of them in `north-america` (187,795) and `middle-east-central-asia` (58,852); 14,005 geometries are in two region files. Summed lengths count them more than once; the [agent guide](../AGENTS.md) shows how to deduplicate. The build counts them at every sync.
 - The sources describe different years (`GP_RSY`) and have different detail, so road density differences between countries partly reflect the sources.
 
 ## Licence and OpenStreetMap

@@ -71,12 +71,17 @@ To redistribute a subset free of ODbL obligations, filter `GP_RSI <> 54`, and tr
   GROUP BY gp_gripreg ORDER BY gp_gripreg;
   ```
   <!-- claim check: SELECT n FROM (SELECT count(DISTINCT gp_gripreg) AS n FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/grip4/roads/*/*.parquet') WHERE GP_RCY = 764) WHERE n <> 2 -->
-- **Repeated geometries.** Some rows have exactly the same geometry as another row, most within one file and some across two (Thai roads in both `europe` and `south-east-asia`); the counts per file are in the [roads README](roads/README.md#uses-and-limits-of-use), regenerated at every sync. Summed lengths count them more than once; deduplicate on the geometry when that matters:
+- **Repeated geometries.** Some rows are extra copies of another row's geometry, most within one file and some across two (Thai roads in both `europe` and `south-east-asia`); the counts per file are in the [roads README](roads/README.md#uses-and-limits-of-use), regenerated at every sync. Summed lengths count them more than once; deduplicate on the geometry when that matters:
 
   ```sql
   INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
-  SELECT count(*) - count(DISTINCT hash(ST_AsWKB(geometry))) AS repeated_rows
-  FROM read_parquet('https://data.source.coop/portolan-mirrors/grip4/roads/middle-east-central-asia/middle-east-central-asia.parquet');
+  -- Thailand's road length, with and without the repeated geometries, over both files that hold it
+  SELECT round(sum(length_m) / 1000) AS km_as_stored, round(sum(once) / 1000) AS km_deduplicated
+  FROM (SELECT any_value(length_m) AS once, sum(length_m) AS length_m
+        FROM read_parquet(['https://data.source.coop/portolan-mirrors/grip4/roads/europe/europe.parquet',
+                           'https://data.source.coop/portolan-mirrors/grip4/roads/south-east-asia/south-east-asia.parquet'])
+        WHERE GP_RCY = 764
+        GROUP BY hash(ST_AsWKB(geometry)));
   ```
   <!-- claim check: SELECT 'expected Thai geometries in both files' WHERE NOT EXISTS (SELECT 1 FROM (SELECT hash(ST_AsWKB(geometry)) AS h FROM read_parquet('https://data.source.coop/portolan-mirrors/grip4/roads/europe/europe.parquet') WHERE GP_RCY = 764) e JOIN (SELECT hash(ST_AsWKB(geometry)) AS h FROM read_parquet('https://data.source.coop/portolan-mirrors/grip4/roads/south-east-asia/south-east-asia.parquet') WHERE GP_RCY = 764) s USING (h)) -->
 - **Two region columns.** `gp_gripreg` is the download region (1 to 7, the file a row is in); `GP_RRG` is one of the publisher's 25 finer analysis regions (`road_region`).

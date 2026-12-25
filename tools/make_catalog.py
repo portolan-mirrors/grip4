@@ -566,7 +566,7 @@ This mirror holds GRIP4, version `{rec['version']}` on Zenodo ([DOI {rec['doi']}
 
 - Global environmental and biodiversity modelling, the publisher's stated aim: GRIP "is mainly aimed at providing a roads dataset that is easily usable for scientific global environmental and biodiversity modelling projects" (GLOBIO download page).
 - Not for routing: "The dataset is not suitable for navigation." (GLOBIO download page).
-- Repeated geometries: {rep['repeats']['repeated_rows']:,} rows ({rep['repeats']['repeated_pct']} %, {rep['repeats']['repeated_km']:,} km) have exactly the same geometry as another row, most of them in {' and '.join(f"`{f}` ({n:,})" for f, n in sorted(rep['repeats']['repeated_rows_by_file'].items(), key=lambda kv: -kv[1])[:2])}; {rep['repeats']['geometries_in_two_files']:,} geometries are in two region files. Summed lengths count them more than once; the [agent guide](../AGENTS.md) shows how to deduplicate. The build counts them at every sync.
+- Repeated geometries: {rep['repeats']['repeated_rows']:,} rows ({rep['repeats']['repeated_pct']} %, {rep['repeats']['repeated_km']:,} km) are extra copies of a geometry that another row already has, most of them in {' and '.join(f"`{f}` ({n:,})" for f, n in sorted(rep['repeats']['repeated_rows_by_file'].items(), key=lambda kv: -kv[1])[:2])}; {rep['repeats']['geometries_in_two_files']:,} geometries are in two region files. Summed lengths count them more than once; the [agent guide](../AGENTS.md) shows how to deduplicate. The build counts them at every sync.
 - The sources describe different years (`GP_RSY`) and have different detail, so road density differences between countries partly reflect the sources.
 
 ## Licence and OpenStreetMap

@@ -26,7 +26,8 @@ over the region's extent, then OBJECTID. `gpio check all` must pass.
 
 Guards (the build stops before writing on any failure): every region file
 is present and non-empty; OBJECTID is unique within the region; every row's
-gp_gripreg equals the region of its file, so the seven files do not overlap;
+gp_gripreg equals the region of its file, so no row is in two files (a few
+geometries are: `repeats` in the build report counts them);
 every geometry is a non-empty MULTILINESTRING; every GP_RTP value is in the
 code list; the row count of each written file equals the count read.
 
@@ -34,7 +35,12 @@ Density grids. Each ASCII grid becomes a COG (DEFLATE, 512 px tiles,
 internal overviews by averaging; the data type and the -9999 nodata are
 kept). Guards: the grid is 4320 x 2160 cells of 5 arc-minutes from -180,-90;
 the total grid is the sum of the five type grids within 5 m/km2 in every
-cell where all six have a value (GRIP4: at most 2).
+cell where all six have a value (GRIP4: at most 2); each density grid is
+nodata exactly where the land area grid is 0.
+
+The build report also records, for the roads, the extra copies of repeated
+geometries (rows beyond the first with a byte-identical geometry), in all,
+per file and across files.
 """
 from __future__ import annotations
 
@@ -484,8 +490,9 @@ def build_rasters(work: Path, pub: Path) -> dict:
 # ------------------------------------------------------------------ main
 
 def repeats(con, paths: list[Path]) -> dict:
-    """Rows whose geometry is byte-identical to another row's: in all, per
-    file, and the geometries found in more than one file."""
+    """Extra copies of repeated geometries: rows beyond the first that carry a
+    byte-identical geometry, in all and per file, their length, and the number
+    of geometries found in more than one file."""
     files = ", ".join(f"'{p}'" for p in paths)
     con.execute(f"""CREATE OR REPLACE TEMP TABLE geom_hash AS
         SELECT regexp_extract(filename, '([a-z-]+)\\.parquet$', 1) AS f, length_m,
