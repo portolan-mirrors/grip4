@@ -53,7 +53,7 @@ To redistribute a subset free of ODbL obligations, filter `GP_RSI <> 54`, and tr
 ## Quirks that produce silently wrong answers
 
 - **`Shape_Length` is in degrees.** It is the file geodatabase's length in the units of the WGS 84 coordinates. Use `length_m`, which this mirror adds (geodesic metres).
-- **Not a routable network.** "The dataset is not suitable for navigation." Roads from different sources meet without shared nodes.
+- **Not a routable network.** "The dataset is not suitable for navigation" (GLOBIO download page): it was harmonised for modelling, not routing.
 - **Sources differ by country and year.** `GP_RSY` is the year the source describes (0 = unspecified); densities across countries partly reflect source detail.
 - **Codes outside the code list.** `GP_RSE` (surface) also holds -999, 254 and null, which the code list does not define; `road_surface` is null for them. `GP_RSI` (source) holds 8 on many North American rows, a code the code list does not define, and is null on a few rows; `source_name` and `source_category` are null for both. `GP_RCY` (country) holds 891, which the code list does not define, on a few rows in Europe and is null on a few; `country` is null for them.
   <!-- claim check: SELECT DISTINCT GP_RSI FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/grip4/roads/*/*.parquet') WHERE GP_RSI IS NOT NULL AND source_name IS NULL AND GP_RSI <> 8 -->
@@ -71,14 +71,14 @@ To redistribute a subset free of ODbL obligations, filter `GP_RSI <> 54`, and tr
   GROUP BY gp_gripreg ORDER BY gp_gripreg;
   ```
   <!-- claim check: SELECT n FROM (SELECT count(DISTINCT gp_gripreg) AS n FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/grip4/roads/*/*.parquet') WHERE GP_RCY = 764) WHERE n <> 2 -->
-- **Repeated geometries.** About 1 % of the rows have exactly the same geometry as another row, mostly within one file (North America and Middle East and Central Asia most), some across two files (Thailand's border roads in `europe` and `south-east-asia`). Summed lengths count them twice; deduplicate on the geometry when that matters:
+- **Repeated geometries.** Some rows have exactly the same geometry as another row, most within one file and some across two (Thai roads in both `europe` and `south-east-asia`); the counts per file are in the [roads README](roads/README.md#uses-and-limits-of-use), regenerated at every sync. Summed lengths count them more than once; deduplicate on the geometry when that matters:
 
   ```sql
   INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
   SELECT count(*) - count(DISTINCT hash(ST_AsWKB(geometry))) AS repeated_rows
   FROM read_parquet('https://data.source.coop/portolan-mirrors/grip4/roads/middle-east-central-asia/middle-east-central-asia.parquet');
   ```
-  <!-- claim check: SELECT p FROM (SELECT 100.0 * (count(*) - count(DISTINCT hash(ST_AsWKB(geometry)))) / count(*) AS p FROM read_parquet('https://data.source.coop/portolan-mirrors/grip4/roads/middle-east-central-asia/middle-east-central-asia.parquet')) WHERE p < 3 OR p > 6 -->
+  <!-- claim check: SELECT 'expected Thai geometries in both files' WHERE NOT EXISTS (SELECT 1 FROM (SELECT hash(ST_AsWKB(geometry)) AS h FROM read_parquet('https://data.source.coop/portolan-mirrors/grip4/roads/europe/europe.parquet') WHERE GP_RCY = 764) e JOIN (SELECT hash(ST_AsWKB(geometry)) AS h FROM read_parquet('https://data.source.coop/portolan-mirrors/grip4/roads/south-east-asia/south-east-asia.parquet') WHERE GP_RCY = 764) s USING (h)) -->
 - **Two region columns.** `gp_gripreg` is the download region (1 to 7, the file a row is in); `GP_RRG` is one of the publisher's 25 finer analysis regions (`road_region`).
 
 ## Coordinates

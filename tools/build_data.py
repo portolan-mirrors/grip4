@@ -483,6 +483,29 @@ def build_rasters(work: Path, pub: Path) -> dict:
 
 # ------------------------------------------------------------------ main
 
+def repeats(con, paths: list[Path]) -> dict:
+    """Rows whose geometry is byte-identical to another row's: in all, per
+    file, and the geometries found in more than one file."""
+    files = ", ".join(f"'{p}'" for p in paths)
+    con.execute(f"""CREATE OR REPLACE TEMP TABLE geom_hash AS
+        SELECT regexp_extract(filename, '([a-z-]+)\\.parquet$', 1) AS f, length_m,
+               hash(ST_AsWKB(geometry)) AS h
+        FROM read_parquet([{files}], filename = true)""")
+    total, distinct, km = con.execute(
+        "SELECT count(*), count(DISTINCT h), (sum(length_m) - (SELECT sum(l) FROM "
+        "(SELECT any_value(length_m) AS l FROM geom_hash GROUP BY h))) / 1000 "
+        "FROM geom_hash").fetchone()
+    per_file = dict(con.execute(
+        "SELECT f, count(*) - count(DISTINCT h) FROM geom_hash GROUP BY f").fetchall())
+    cross = con.execute(
+        "SELECT count(*) FROM (SELECT h FROM geom_hash GROUP BY h "
+        "HAVING count(DISTINCT f) > 1)").fetchone()[0]
+    con.execute("DROP TABLE geom_hash")
+    return {"repeated_rows": total - distinct, "repeated_pct": round(100 * (total - distinct) / total, 2),
+            "repeated_km": round(km), "repeated_rows_by_file": per_file,
+            "geometries_in_two_files": cross}
+
+
 def roads(a, con, codes: dict, pub: Path, old: dict) -> dict:
     lookup_table(con, codes)
     parts = {}
@@ -505,7 +528,8 @@ def roads(a, con, codes: dict, pub: Path, old: dict) -> dict:
             "rows": sum(p["rows"] for p in parts.values()),
             "length_km": sum(p["length_km"] for p in parts.values()),
             "osm_rows": sum(p["osm_rows"] for p in parts.values()),
-            "osm_length_km": sum(p["osm_length_km"] for p in parts.values())}
+            "osm_length_km": sum(p["osm_length_km"] for p in parts.values()),
+            "repeats": repeats(con, [pub / "roads" / r / f"{r}.parquet" for r in parts])}
 
 
 def main() -> int:

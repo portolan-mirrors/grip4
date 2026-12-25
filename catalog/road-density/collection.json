@@ -506,12 +506,6 @@
    "title": "CC0 1.0, as the publisher states: \"GRIP4 is provided under a Creative Commons License (CC-0) and is free to use.\""
   },
   {
-   "rel": "license",
-   "href": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "type": "text/html",
-   "title": "Open Database License 1.0: OpenStreetMap-derived roads (GP_RSI 54), © OpenStreetMap contributors"
-  },
-  {
    "rel": "item",
    "href": "./land-area/land-area.json",
    "type": "application/geo+json",

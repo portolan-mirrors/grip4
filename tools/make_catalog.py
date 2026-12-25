@@ -226,17 +226,20 @@ def providers(coll: str) -> list[dict]:
     return out
 
 
-def license_links() -> list[dict]:
+def license_links(osm: bool = True) -> list[dict]:
+    """The CC0 link everywhere; the ODbL link where OpenStreetMap roads are held
+    (the roads and the root), not on the grids, whose licence is CC0-1.0."""
     return [
         link("license", CC0_URL, "text/html",
              "CC0 1.0, as the publisher states: \"" + PUBLISHER_LICENCE + "\""),
+    ] + [
         link("license", ODBL_URL, "text/html",
              "Open Database License 1.0: OpenStreetMap-derived roads (GP_RSI 54), "
              "© OpenStreetMap contributors"),
-    ]
+    ] * osm
 
 
-def provenance_links(rec: dict) -> list[dict]:
+def provenance_links(rec: dict, osm: bool = True) -> list[dict]:
     return [
         link("via", grip.GLOBIO_PAGE, "text/html",
              "GRIP global roads database download page (GLOBIO, PBL): original source"),
@@ -246,7 +249,7 @@ def provenance_links(rec: dict) -> list[dict]:
              f"Zenodo record {rec['record_id']}: GRIP4, {rec['version']}"),
         link("describedby", grip.PAPER_DOI, "text/html",
              "Meijer et al. (2018), Environmental Research Letters 13 064006"),
-        *license_links(),
+        *license_links(osm),
     ]
 
 
@@ -310,7 +313,7 @@ def collection_links(coll: str, rec: dict, items: list[dict]) -> list[dict]:
         link("self", f"{grip.PUBLIC}/{coll}/collection.json", "application/json", TITLES[coll]),
         link("describedby", "./README.md", "text/markdown", "Collection README"),
         link("agents", "./AGENTS.md", "text/markdown", "Collection agent guide"),
-        *provenance_links(rec),
+        *provenance_links(rec, osm=coll == "roads"),
         *[link("item", f"./{i['id']}/{i['id']}.json", "application/geo+json",
                i["properties"]["title"]) for i in sorted(items, key=lambda i: i["id"])],
     ]
@@ -420,7 +423,8 @@ def roads_processing(rec: dict, tiles: dict) -> str:
         f"record {rec['record_id']} (or the same files from the PBL data portal), serially, "
         f"each checked against the md5 Zenodo lists. tools/build_data.py reads each regional "
         f"file geodatabase with DuckDB spatial, checks that OBJECTID is unique, that every "
-        f"row's gp_gripreg is the region of its file (so the seven files do not overlap), "
+        f"row's gp_gripreg is the region of its file (so no row is in two files, although a few "
+        f"geometries are), "
         f"that every geometry is a non-empty MULTILINESTRING and every GP_RTP value is in the "
         f"code list, keeps every upstream column and value, adds `length_m` "
         f"(ST_Length_Spheroid), label columns decoded with the publisher's code list "
@@ -561,7 +565,8 @@ This mirror holds GRIP4, version `{rec['version']}` on Zenodo ([DOI {rec['doi']}
 ## Uses and limits of use
 
 - Global environmental and biodiversity modelling, the publisher's stated aim: GRIP "is mainly aimed at providing a roads dataset that is easily usable for scientific global environmental and biodiversity modelling projects" (GLOBIO download page).
-- Not for routing: "The dataset is not suitable for navigation." The roads are not a topologically connected network.
+- Not for routing: "The dataset is not suitable for navigation." (GLOBIO download page).
+- Repeated geometries: {rep['repeats']['repeated_rows']:,} rows ({rep['repeats']['repeated_pct']} %, {rep['repeats']['repeated_km']:,} km) have exactly the same geometry as another row, most of them in {' and '.join(f"`{f}` ({n:,})" for f, n in sorted(rep['repeats']['repeated_rows_by_file'].items(), key=lambda kv: -kv[1])[:2])}; {rep['repeats']['geometries_in_two_files']:,} geometries are in two region files. Summed lengths count them more than once; the [agent guide](../AGENTS.md) shows how to deduplicate. The build counts them at every sync.
 - The sources describe different years (`GP_RSY`) and have different detail, so road density differences between countries partly reflect the sources.
 
 ## Licence and OpenStreetMap

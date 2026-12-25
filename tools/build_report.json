@@ -1723,6 +1723,21 @@
   "rows": 25758453,
   "length_km": 21600907,
   "osm_rows": 16549876,
-  "osm_length_km": 7636793
+  "osm_length_km": 7636793,
+  "repeats": {
+   "repeated_rows": 273170,
+   "repeated_pct": 1.06,
+   "repeated_km": 308100,
+   "repeated_rows_by_file": {
+    "africa": 4107,
+    "central-south-america": 1302,
+    "south-east-asia": 6259,
+    "middle-east-central-asia": 58852,
+    "oceania": 11,
+    "europe": 839,
+    "north-america": 187795
+   },
+   "geometries_in_two_files": 14005
+  }
  }
 }

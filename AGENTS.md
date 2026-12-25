@@ -46,8 +46,8 @@ The publisher states "GRIP4 is provided under a Creative Commons License
 (CC-0) and is free to use" on the GLOBIO download page and in the Zenodo
 record description; the Zenodo record's licence *field* says CC BY 4.0. About
 a third of the road length comes from OpenStreetMap (`GP_RSI` 54), which is
-ODbL. Keep `license: other` with the CC0 and ODbL `license` links on `roads`, `CC0-1.0` on
-`road-density`, both `license` links, the OpenStreetMap provider and the
+ODbL. Keep `license: other` with the CC0 and ODbL `license` links on `roads`, `CC0-1.0` with the CC0 link only on
+`road-density`, the OpenStreetMap provider and the
 OpenStreetMap credit in `attribution`. `tools/sync.py` stops when the record's
 licence field or its CC-0 statement changes.
 
@@ -123,6 +123,7 @@ one per second, and back off when either refuses. Never route around a block.
   columns, `source_category` and `bbox`.
 - The global file geodatabase (`GRIP4_global_vector_fgdb.zip`) and the shapefiles are not
   read: every row of a regional file has that region in `gp_gripreg`, so the seven regional
-  files are the whole dataset without overlap.
+  files are the whole dataset, with no row in two files (a few geometries are: see
+  the repeated-geometry quirk in `catalog/AGENTS.md`).
 - The upstream zips are `derived_from` links, not assets: Zenodo answers a Range request
   with the whole file, so they do not meet the catalog's byte-range rule for data assets.
