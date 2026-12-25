@@ -6,10 +6,8 @@ Read the [catalog guide](../AGENTS.md) first: it has the region names, the join 
 
 One road feature of the publisher's regional file geodatabase `GRIP4_region<n>.gdb`, with every upstream column (`OBJECTID`, `GP_RTP` to `GP_RSY`, `gp_gripreg`, `Shape_Length`) and the columns this mirror adds: `length_m`, the label columns (`road_type`, `road_existence`, `road_availability`, `road_region`, `road_surface`, `country`, `source_name`, `source_category`) and `bbox`. The codes and their meanings are in the [README](README.md#columns).
 
-Every row of a region file has that region in `gp_gripreg`, so the seven files do not overlap.
-<!-- claim check: SELECT gp_gripreg, count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/grip4/roads/europe/europe.parquet') WHERE gp_gripreg IS DISTINCT FROM 4 GROUP BY ALL -->
-
-<!-- claim check: SELECT gp_gripreg, count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/grip4/roads/europe/europe.parquet') WHERE gp_gripreg <> 4 GROUP BY 1 -->
+Every row of a region file has that region in `gp_gripreg`, so no row is in two files (a few geometries are, and a country can span two files: see the catalog guide's quirks).
+<!-- claim check: SELECT f, gp_gripreg, count(*) FROM (SELECT regexp_extract(filename, '([a-z-]+)\.parquet$', 1) AS f, gp_gripreg FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/grip4/roads/*/*.parquet', filename = true)) WHERE gp_gripreg IS DISTINCT FROM CASE f WHEN 'north-america' THEN 1 WHEN 'central-south-america' THEN 2 WHEN 'africa' THEN 3 WHEN 'europe' THEN 4 WHEN 'middle-east-central-asia' THEN 5 WHEN 'south-east-asia' THEN 6 WHEN 'oceania' THEN 7 END GROUP BY ALL -->
 
 ## Recipes
 
@@ -35,7 +33,7 @@ WHERE bbox.xmin > 36.65 AND bbox.xmax < 37.05 AND bbox.ymin > -1.45 AND bbox.yma
 LIMIT 20;
 ```
 
-The share of OpenStreetMap roads per country in South and East Asia, longest networks first:
+The share of OpenStreetMap roads per country in the South and East Asia file, longest networks first (Thailand and China also have rows in other files):
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
@@ -47,12 +45,13 @@ ORDER BY km DESC
 LIMIT 10;
 ```
 
-Paved share of the road length per road type, every region:
+Paved share of the road length whose surface the source recorded, per road type, every region, with the unspecified share of all length beside it:
 
 ```sql
 INSTALL httpfs; LOAD httpfs;
 SELECT road_type,
-       round(100 * sum(length_m) FILTER (WHERE GP_RSE = 1) / sum(length_m), 1) AS paved_pct,
+       round(100 * sum(length_m) FILTER (WHERE GP_RSE = 1)
+             / sum(length_m) FILTER (WHERE GP_RSE BETWEEN 1 AND 6), 1) AS paved_pct,
        round(100 * sum(length_m) FILTER (WHERE GP_RSE = 0) / sum(length_m), 1) AS unspecified_pct
 FROM read_parquet('s3://us-west-2.opendata.source.coop/portolan-mirrors/grip4/roads/*/*.parquet')
 GROUP BY GP_RTP, road_type

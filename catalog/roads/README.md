@@ -59,9 +59,9 @@ The upstream columns keep the publisher's names (`GP_*`, from the UNSDI-T attrib
 | `GP_REX` | int32 | RoadExistence (UNSDI-T OpStatus): 1 open, 2 restricted, 3 closed, 4 under construction/repair, 0 unspecified; decoded in `road_existence`; the codes are listed in the collection README. |
 | `GP_RAV` | int32 | RoadAvailability (UNSDI-T IsSeasonal): 1 yes (seasonal access), 2 no (all year access), 0 unspecified; decoded in `road_availability`; the codes are listed in the collection README. |
 | `GP_RRG` | int32 | RoadRegion: one of the publisher's 25 analysis regions (24 occur); decoded in `road_region`; the codes are listed in the collection README. |
-| `GP_RCY` | int32 | RoadCountry (UNSDI-T Adm0_code): the ISO 3166-1 numeric country code; decoded in `country`; the codes are listed in the collection README. |
+| `GP_RCY` | int32 | RoadCountry (UNSDI-T Adm0_code): the ISO 3166-1 numeric country code, named in the country sheet of the publisher's code list (the `code-list` asset); 891 and null also occur and are not in it; decoded in `country`. |
 | `GP_RSE` | int32 | RoadSurface (UNSDI-T SrfTpe): 1 paved, 2 gravel, 3 dirt/sand, 4 steel, 5 wood, 6 grass, 0 unspecified; -999, 254 and null also occur and are not in the code list; decoded in `road_surface`; the codes are listed in the collection README. |
-| `GP_RSI` | int32 | RoadSourceId: the source dataset of the road, one of the 53 sources in the publisher's code list (54 = OpenStreetMap); decoded in `source_name`; the codes are listed in the collection README. |
+| `GP_RSI` | int32 | RoadSourceId: the source dataset of the road, one of the 53 sources in the publisher's code list (54 = OpenStreetMap); 8 and null also occur and are not in it; decoded in `source_name`; the codes are listed in the collection README. |
 | `GP_RSY` | int32 | RoadYear: the year the source dataset describes (YYYY); 0 unspecified. |
 | `gp_gripreg` | int16 | The GRIP download region (1 to 7) the road belongs to; equals the item's `grip:region`. |
 | `Shape_Length` | float64 | Length from the file geodatabase, in degrees of the WGS 84 coordinates, not metres; use `length_m`. |
@@ -72,8 +72,8 @@ The upstream columns keep the publisher's names (`GP_*`, from the UNSDI-T attrib
 | `road_region` | string | Added by this mirror: the code list name of `GP_RRG`. |
 | `road_surface` | string | Added by this mirror: the code list description of `GP_RSE`; null for values the code list does not have (-999, 254, null). |
 | `country` | string | Added by this mirror: the country name the code list gives for `GP_RCY`; null for codes it does not list. |
-| `source_name` | string | Added by this mirror: the source name the code list gives for `GP_RSI` (`OpenStreetmap (OSM)` for 54). |
-| `source_category` | string | Added by this mirror: the code list category of the source: GOV, Research, NGO, UN, VMAP or VGI (OpenStreetMap). |
+| `source_name` | string | Added by this mirror: the source name the code list gives for `GP_RSI` (`OpenStreetmap (OSM)` for 54); null for codes it does not list (8, null). |
+| `source_category` | string | Added by this mirror: the code list category of the source: GOV, Research, NGO, UN, VMAP or VGI (OpenStreetMap); null where `source_name` is. |
 | `geometry` | binary | Road centreline, MULTILINESTRING in WGS 84 longitude/latitude (OGC:CRS84). |
 | `bbox` | struct | Added by this mirror: the feature's bounding box, the GeoParquet 1.1 covering column. |
 
@@ -210,6 +210,7 @@ The code list also gives the URL of each source.
 | 46 | PBL Netherlands Environmental Assessment Agency | Research | 316 |
 | 50 | National Bureau of Statistics Bhutan | GOV | 286 |
 | 43 | GISSAT Suriname | Research | 171 |
+| 8 | not in the code list | | 323,039 |
 | null | no source recorded | | 67 |
 
 ## Map styles

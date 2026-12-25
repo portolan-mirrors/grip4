@@ -441,7 +441,7 @@
   {
    "name": "GP_RCY",
    "type": "int32",
-   "description": "RoadCountry (UNSDI-T Adm0_code): the ISO 3166-1 numeric country code; decoded in `country`; the codes are listed in the collection README."
+   "description": "RoadCountry (UNSDI-T Adm0_code): the ISO 3166-1 numeric country code, named in the country sheet of the publisher's code list (the `code-list` asset); 891 and null also occur and are not in it; decoded in `country`."
   },
   {
    "name": "GP_RSE",
@@ -451,7 +451,7 @@
   {
    "name": "GP_RSI",
    "type": "int32",
-   "description": "RoadSourceId: the source dataset of the road, one of the 53 sources in the publisher's code list (54 = OpenStreetMap); decoded in `source_name`; the codes are listed in the collection README."
+   "description": "RoadSourceId: the source dataset of the road, one of the 53 sources in the publisher's code list (54 = OpenStreetMap); 8 and null also occur and are not in it; decoded in `source_name`; the codes are listed in the collection README."
   },
   {
    "name": "GP_RSY",
@@ -506,12 +506,12 @@
   {
    "name": "source_name",
    "type": "string",
-   "description": "Added by this mirror: the source name the code list gives for `GP_RSI` (`OpenStreetmap (OSM)` for 54)."
+   "description": "Added by this mirror: the source name the code list gives for `GP_RSI` (`OpenStreetmap (OSM)` for 54); null for codes it does not list (8, null)."
   },
   {
    "name": "source_category",
    "type": "string",
-   "description": "Added by this mirror: the code list category of the source: GOV, Research, NGO, UN, VMAP or VGI (OpenStreetMap)."
+   "description": "Added by this mirror: the code list category of the source: GOV, Research, NGO, UN, VMAP or VGI (OpenStreetMap); null where `source_name` is."
   },
   {
    "name": "geometry",

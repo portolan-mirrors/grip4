@@ -61,14 +61,14 @@
   ],
   "renders": {
    "default": {
-    "title": "Road density, magma, 0 to 500.0 m/km² (denser shares the top colour)",
+    "title": "Road density, magma, 0 to 500 m/km² (denser shares the top colour)",
     "assets": [
      "data"
     ],
     "rescale": [
      [
       0,
-      500.0
+      500
      ]
     ],
     "colormap_name": "magma",

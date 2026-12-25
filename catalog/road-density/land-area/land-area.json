@@ -82,7 +82,7 @@
    "href": "./land-area.tif",
    "type": "image/tiff; application=geotiff; profile=cloud-optimized",
    "title": "Land area per 5 arc-minute cell, COG (km2)",
-   "description": "Converted from the ASCII grid without changing a value: float32, nodata -9999 (no land), DEFLATE, internal overviews by averaging.",
+   "description": "Converted from the ASCII grid without changing a value: float32, 0 where a cell has no land (nodata -9999 is declared, and no cell uses it), DEFLATE, internal overviews by averaging.",
    "roles": [
     "data"
    ],

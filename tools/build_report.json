@@ -312,6 +312,16 @@
    "cells_compared": 2266016,
    "cells_over_5": 0,
    "max_abs_difference": 2.0
+  },
+  "mask_guard": {
+   "mismatched_cells": {
+    "total": 0,
+    "tp1": 0,
+    "tp2": 0,
+    "tp3": 0,
+    "tp4": 0,
+    "tp5": 0
+   }
   }
  },
  "roads": {

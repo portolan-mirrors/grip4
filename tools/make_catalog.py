@@ -84,14 +84,15 @@ COLUMN_DOCS = {
               "year access), 0 unspecified; " + CODE_NOTE.format(label="road_availability") + ".",
     "GP_RRG": "RoadRegion: one of the publisher's 25 analysis regions (24 occur); "
               + CODE_NOTE.format(label="road_region") + ".",
-    "GP_RCY": "RoadCountry (UNSDI-T Adm0_code): the ISO 3166-1 numeric country code; "
-              + CODE_NOTE.format(label="country") + ".",
+    "GP_RCY": ("RoadCountry (UNSDI-T Adm0_code): the ISO 3166-1 numeric country code, "
+               "named in the country sheet of the publisher's code list (the `code-list` "
+               "asset); 891 and null also occur and are not in it; decoded in `country`."),
     "GP_RSE": "RoadSurface (UNSDI-T SrfTpe): 1 paved, 2 gravel, 3 dirt/sand, 4 steel, 5 wood, "
               "6 grass, 0 unspecified; -999, 254 and null also occur and are not in the "
               "code list; " + CODE_NOTE.format(label="road_surface") + ".",
     "GP_RSI": "RoadSourceId: the source dataset of the road, one of the 53 sources in the "
-              "publisher's code list (54 = OpenStreetMap); "
-              + CODE_NOTE.format(label="source_name") + ".",
+              "publisher's code list (54 = OpenStreetMap); 8 and null also occur and are not "
+              "in it; " + CODE_NOTE.format(label="source_name") + ".",
     "GP_RSY": "RoadYear: the year the source dataset describes (YYYY); 0 unspecified.",
     "gp_gripreg": "The GRIP download region (1 to 7) the road belongs to; equals the item's "
                   "`grip:region`.",
@@ -108,9 +109,10 @@ COLUMN_DOCS = {
     "country": ("Added by this mirror: the country name the code list gives for `GP_RCY`; "
                 "null for codes it does not list."),
     "source_name": ("Added by this mirror: the source name the code list gives for "
-                    "`GP_RSI` (`OpenStreetmap (OSM)` for 54)."),
+                    "`GP_RSI` (`OpenStreetmap (OSM)` for 54); null for codes it does not list "
+                    "(8, null)."),
     "source_category": ("Added by this mirror: the code list category of the source: GOV, "
-                        "Research, NGO, UN, VMAP or VGI (OpenStreetMap)."),
+                        "Research, NGO, UN, VMAP or VGI (OpenStreetMap); null where `source_name` is."),
     "geometry": "Road centreline, MULTILINESTRING in WGS 84 longitude/latitude (OGC:CRS84).",
     "bbox": "Added by this mirror: the feature's bounding box, the GeoParquet 1.1 covering column.",
 }
@@ -528,6 +530,9 @@ def sources_table(codes: dict, rep: dict) -> str:
     rows = ["| GP_RSI | Source | Category | Rows |", "|---|---|---|---|"]
     for k, v in sorted(codes["codes"]["gp_rsi"].items(), key=lambda kv: -counts.get(kv[0], 0)):
         rows.append(f"| {k} | {v['label']} | {v['category']} | {counts.get(k, 0):,} |")
+    for k in sorted((k for k in counts if k not in codes["codes"]["gp_rsi"] and k != "None"),
+                    key=int):
+        rows.append(f"| {k} | not in the code list | | {counts[k]:,} |")
     if counts.get("None"):
         rows.append(f"| null | no source recorded | | {counts['None']:,} |")
     return "\n".join(rows)
@@ -647,7 +652,7 @@ def render(iid: str, r: dict) -> dict:
     if iid == grip.LAND_AREA_ID:
         return {"title": "Land area, ylgn, 0 to 86 km²", "assets": ["data"],
                 "rescale": [[0, 86]], "colormap_name": "ylgn", "nodata": r["nodata"]}
-    top = max(100, round(r["percentiles"]["98"], -2))
+    top = max(100, int(round(r["percentiles"]["98"], -2)))
     return {"title": f"Road density, magma, 0 to {top:,} m/km² (denser shares the top colour)",
             "assets": ["data"], "rescale": [[0, top]], "colormap_name": "magma",
             "nodata": r["nodata"]}
@@ -677,8 +682,12 @@ def density_item(iid: str, r: dict, rec: dict, synced: str) -> dict:
         },
         "assets": {"data": {
             "href": f"./{iid}.tif", "type": COG, "title": f"{title}, COG ({unit})",
-            "description": (f"Converted from the ASCII grid without changing a value: "
-                            f"{r['data_type']}, nodata {r['nodata']:g} (no land), DEFLATE, "
+            "description": ("Converted from the ASCII grid without changing a value: "
+                            + (f"{r['data_type']}, 0 where a cell has no land (nodata "
+                               f"{r['nodata']:g} is declared, and no cell uses it), DEFLATE, "
+                               if land else
+                               f"{r['data_type']}, nodata {r['nodata']:g} (no land), DEFLATE, ")
+                            + 
                             "internal overviews by averaging."),
             "roles": ["data"], "file:size": r["file:size"], "file:checksum": r["file:checksum"],
             "bands": [{"data_type": r["data_type"], "nodata": r["nodata"], "unit": unit,

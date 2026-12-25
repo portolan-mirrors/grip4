@@ -398,6 +398,22 @@ def sum_guard(paths: dict[str, Path]) -> dict:
             "max_abs_difference": float(diff.max())}
 
 
+def mask_guard(paths: dict[str, Path], land: Path) -> dict:
+    """Each density grid is nodata exactly where the land area grid is 0."""
+    import rasterio
+
+    with rasterio.open(land) as ds:
+        sea = ds.read(1) == 0
+    out = {}
+    for k, p in paths.items():
+        with rasterio.open(p) as ds:
+            nodata = ds.read(1) == ds.nodata
+        out[k] = int((nodata != sea).sum())
+    if any(out.values()):
+        raise SystemExit(f"guard: density nodata and zero land area differ in cells {out}")
+    return {"mismatched_cells": out}
+
+
 def overview(src: Path, dst: Path) -> dict:
     """8-bit RGBA picture of a density grid in the publisher's five classes."""
     import numpy as np
@@ -461,6 +477,7 @@ def build_rasters(work: Path, pub: Path) -> dict:
     out["items"][iid] = {**to_cog(land, pub / "road-density" / iid / f"{iid}.tif"),
                          "source_zip": grip.density_zip("total"), "source_member": land.name}
     out["sum_guard"] = sum_guard(grids)
+    out["mask_guard"] = mask_guard(grids, land)
     return out
 
 

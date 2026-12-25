@@ -46,7 +46,7 @@ print(int(high.sum()), "cells; median land", float(np.median(land[high])), "km2;
       "median land of all land cells", float(np.median(land[dens != -9999])), "km2")
 ```
 
-Nodata in the density grids and zero in `land-area` mark the same cells.
+Nodata in the density grids and zero in `land-area` mark the same cells: the build checks this for every grid (`mask_guard` in the build report) and stops otherwise.
 
 ## Overviews
 
