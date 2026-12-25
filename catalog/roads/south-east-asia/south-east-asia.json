@@ -1,0 +1,98 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "south-east-asia",
+ "collection": "roads",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     60.49997,
+     -10.937162
+    ],
+    [
+     155.8754,
+     -10.937162
+    ],
+    [
+     155.8754,
+     53.949989
+    ],
+    [
+     60.49997,
+     53.949989
+    ],
+    [
+     60.49997,
+     -10.937162
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  60.49997,
+  -10.937162,
+  155.8754,
+  53.949989
+ ],
+ "properties": {
+  "title": "GRIP4 roads, region 6: South and East Asia",
+  "description": "The GRIP4 roads of download region 6, South and East Asia, one row per road feature of `GRIP4_region6.gdb`.",
+  "datetime": "2018-05-23T00:00:00Z",
+  "grip:region": 6,
+  "table:row_count": 5244510,
+  "updated": "2026-12-25T14:17:58Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./south-east-asia.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "GRIP4 roads, region 6: South and East Asia, GeoParquet",
+   "description": "Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 672782047,
+   "file:checksum": "1220963566ef64c3219794248e1a94753934d20bf63c84232448daddf968afe81a21",
+   "table:row_count": 5244510,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/grip4/roads/south-east-asia/south-east-asia.json",
+   "type": "application/json",
+   "title": "GRIP4 roads, region 6: South and East Asia"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.globio.info/download-grip-dataset",
+   "type": "text/html",
+   "title": "GRIP global roads database download page (GLOBIO, PBL): original source"
+  }
+ ]
+}

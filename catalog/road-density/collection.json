@@ -1,0 +1,629 @@
+{
+ "type": "Collection",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/render/v2.0.0/schema.json"
+ ],
+ "id": "road-density",
+ "title": "GRIP4 road density grids",
+ "description": "Global road density grids that PBL derived from the GRIP4 roads: metres of road per square kilometre of land in each 5 arc-minute cell (about 8 km), for all roads and for each of the five road types, plus the land area grid they are computed against. One COG per grid, with an overview in the publisher's density classes. Read the [agent guide](AGENTS.md) before you sum cells.",
+ "license": "CC0-1.0",
+ "keywords": [
+  "GRIP",
+  "GRIP4",
+  "road density",
+  "roads",
+  "infrastructure",
+  "GLOBIO",
+  "raster",
+  "global"
+ ],
+ "providers": [
+  {
+   "name": "PBL Netherlands Environmental Assessment Agency (GLOBIO team)",
+   "description": "Gathered, harmonised and integrated the GRIP4 roads (Meijer, Huijbregts, Schotten and Schipper, 2018) and publishes them on the GLOBIO website, the PBL data portal and Zenodo.",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://www.globio.info/download-grip-dataset"
+  },
+  {
+   "name": "OpenStreetMap contributors",
+   "description": "Source of the roads with `GP_RSI` 54, the largest of GRIP4's 53 sources; OpenStreetMap data is available under the Open Database License (ODbL).",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  {
+   "name": "Portolan Mirrors",
+   "description": "Converts the ASCII grids to COGs, draws RGBA overviews in the publisher's density classes, writes styles and documentation, and hosts the mirror on Source Cooperative.",
+   "roles": [
+    "processor",
+    "host"
+   ],
+   "url": "https://github.com/portolan-mirrors/grip4",
+   "email": "nissim@radiant.earth"
+  }
+ ],
+ "attribution": "GRIP4: Meijer, J.R., Huijbregts, M.A.J., Schotten, C.G.J. and Schipper, A.M. (2018), Global patterns of current and future road infrastructure, Environmental Research Letters 13-064006; data from PBL Netherlands Environmental Assessment Agency (GLOBIO). Includes data © OpenStreetMap contributors, available under the Open Database License (ODbL).",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     -180,
+     -90,
+     180,
+     90
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     "2018-05-23T00:00:00Z",
+     "2018-05-23T00:00:00Z"
+    ]
+   ]
+  }
+ },
+ "updated": "2026-12-25T14:17:58Z",
+ "grip:version": "Version 4 - 2018",
+ "grip:zenodo_record": "6420961",
+ "grip:doi": "10.5281/zenodo.6420961",
+ "processing_notes": "tools/fetch.py downloads the six `GRIP4_density_<grid>.zip` files of Zenodo record 6420961 (or the same files from the PBL data portal), each checked against the md5 Zenodo lists. tools/build_data.py checks that every grid is 4320 x 2160 cells of 5 arc-minutes from -180, 90, that the land area grid is the same in every zip, and that the total grid equals the sum of the five type grids within 5 m/km² in every cell; it writes each grid as a COG (rasterio, DEFLATE, 512 px tiles, average overviews, band statistics) without changing a value, and an RGBA overview in the publisher's density classes (from `GRIP4_density_m_km2.lyr`: 0 - 10, 10 - 100, 100 - 250, 250 - 1,000, > 1000 m/km²; colours chosen by this mirror).",
+ "renders": {
+  "default": {
+   "title": "Total road density, publisher's classes",
+   "assets": [
+    "overview-total"
+   ]
+  }
+ },
+ "assets": {
+  "items": {
+   "href": "./items.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Item index (stac-geoparquet)",
+   "description": "One row per grid item: the stac-geoparquet mirror of the item JSON.",
+   "roles": [
+    "collection-mirror"
+   ],
+   "file:size": 20323,
+   "file:checksum": "1220c5bf2c496f311988fa88c0e3e4c7abb8447a1af2cfdfb36eec77977621a43ea7"
+  },
+  "overview-total": {
+   "href": "./overview-total.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "overview",
+    "visual"
+   ],
+   "title": "Overview: Total road density, all types combined, density classes",
+   "description": "`total` classed in the publisher's five density classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e) as an 8-bit RGBA COG on the same 5 arc-minute grid. Zero and nodata are transparent. A picture of the data: read values from the item's data asset. Built by tools/build_data.py.",
+   "file:size": 1000735,
+   "file:checksum": "1220336636147a9b35e3e70ab5bcb42974bfae9d328cc387b362f7c928a142230b59",
+   "datetime": "2018-05-23T00:00:00Z",
+   "proj:code": "EPSG:4326",
+   "proj:shape": [
+    2160,
+    4320
+   ],
+   "proj:transform": [
+    0.08333333333333333,
+    0.0,
+    -180.0,
+    0.0,
+    -0.08333333333333333,
+    90.0
+   ],
+   "bands": [
+    {
+     "name": "red",
+     "data_type": "uint8"
+    },
+    {
+     "name": "green",
+     "data_type": "uint8"
+    },
+    {
+     "name": "blue",
+     "data_type": "uint8"
+    },
+    {
+     "name": "alpha",
+     "data_type": "uint8"
+    }
+   ]
+  },
+  "overview-tp1": {
+   "href": "./overview-tp1.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "overview"
+   ],
+   "title": "Overview: Type 1 road density (highways), density classes",
+   "description": "`tp1` classed in the publisher's five density classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e) as an 8-bit RGBA COG on the same 5 arc-minute grid. Zero and nodata are transparent. A picture of the data: read values from the item's data asset. Built by tools/build_data.py.",
+   "file:size": 203770,
+   "file:checksum": "122014d1cf9e83ca6668e2826a2694da26786bf0cc4c0ba2e77c97ecb87dec363b2e",
+   "datetime": "2018-05-23T00:00:00Z",
+   "proj:code": "EPSG:4326",
+   "proj:shape": [
+    2160,
+    4320
+   ],
+   "proj:transform": [
+    0.08333333333333333,
+    0.0,
+    -180.0,
+    0.0,
+    -0.08333333333333333,
+    90.0
+   ],
+   "bands": [
+    {
+     "name": "red",
+     "data_type": "uint8"
+    },
+    {
+     "name": "green",
+     "data_type": "uint8"
+    },
+    {
+     "name": "blue",
+     "data_type": "uint8"
+    },
+    {
+     "name": "alpha",
+     "data_type": "uint8"
+    }
+   ]
+  },
+  "overview-tp2": {
+   "href": "./overview-tp2.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "overview"
+   ],
+   "title": "Overview: Type 2 road density (primary roads), density classes",
+   "description": "`tp2` classed in the publisher's five density classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e) as an 8-bit RGBA COG on the same 5 arc-minute grid. Zero and nodata are transparent. A picture of the data: read values from the item's data asset. Built by tools/build_data.py.",
+   "file:size": 495757,
+   "file:checksum": "122017c3606da357f516cf06055748631188e7aedbf79848a03191f2e4e2c6109168",
+   "datetime": "2018-05-23T00:00:00Z",
+   "proj:code": "EPSG:4326",
+   "proj:shape": [
+    2160,
+    4320
+   ],
+   "proj:transform": [
+    0.08333333333333333,
+    0.0,
+    -180.0,
+    0.0,
+    -0.08333333333333333,
+    90.0
+   ],
+   "bands": [
+    {
+     "name": "red",
+     "data_type": "uint8"
+    },
+    {
+     "name": "green",
+     "data_type": "uint8"
+    },
+    {
+     "name": "blue",
+     "data_type": "uint8"
+    },
+    {
+     "name": "alpha",
+     "data_type": "uint8"
+    }
+   ]
+  },
+  "overview-tp3": {
+   "href": "./overview-tp3.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "overview"
+   ],
+   "title": "Overview: Type 3 road density (secondary roads), density classes",
+   "description": "`tp3` classed in the publisher's five density classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e) as an 8-bit RGBA COG on the same 5 arc-minute grid. Zero and nodata are transparent. A picture of the data: read values from the item's data asset. Built by tools/build_data.py.",
+   "file:size": 689931,
+   "file:checksum": "1220c1e49f8673cecb28ce689e326d0db92f6a85a749857de4160fa91362f1a631f4",
+   "datetime": "2018-05-23T00:00:00Z",
+   "proj:code": "EPSG:4326",
+   "proj:shape": [
+    2160,
+    4320
+   ],
+   "proj:transform": [
+    0.08333333333333333,
+    0.0,
+    -180.0,
+    0.0,
+    -0.08333333333333333,
+    90.0
+   ],
+   "bands": [
+    {
+     "name": "red",
+     "data_type": "uint8"
+    },
+    {
+     "name": "green",
+     "data_type": "uint8"
+    },
+    {
+     "name": "blue",
+     "data_type": "uint8"
+    },
+    {
+     "name": "alpha",
+     "data_type": "uint8"
+    }
+   ]
+  },
+  "overview-tp4": {
+   "href": "./overview-tp4.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "overview"
+   ],
+   "title": "Overview: Type 4 road density (tertiary roads), density classes",
+   "description": "`tp4` classed in the publisher's five density classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e) as an 8-bit RGBA COG on the same 5 arc-minute grid. Zero and nodata are transparent. A picture of the data: read values from the item's data asset. Built by tools/build_data.py.",
+   "file:size": 764422,
+   "file:checksum": "1220464b52f1a83328d6e88a7c759d4fc463235bc3c5471f088a8f789fa7802f8bb9",
+   "datetime": "2018-05-23T00:00:00Z",
+   "proj:code": "EPSG:4326",
+   "proj:shape": [
+    2160,
+    4320
+   ],
+   "proj:transform": [
+    0.08333333333333333,
+    0.0,
+    -180.0,
+    0.0,
+    -0.08333333333333333,
+    90.0
+   ],
+   "bands": [
+    {
+     "name": "red",
+     "data_type": "uint8"
+    },
+    {
+     "name": "green",
+     "data_type": "uint8"
+    },
+    {
+     "name": "blue",
+     "data_type": "uint8"
+    },
+    {
+     "name": "alpha",
+     "data_type": "uint8"
+    }
+   ]
+  },
+  "overview-tp5": {
+   "href": "./overview-tp5.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "overview"
+   ],
+   "title": "Overview: Type 5 road density (local roads), density classes",
+   "description": "`tp5` classed in the publisher's five density classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e) as an 8-bit RGBA COG on the same 5 arc-minute grid. Zero and nodata are transparent. A picture of the data: read values from the item's data asset. Built by tools/build_data.py.",
+   "file:size": 307218,
+   "file:checksum": "1220f6df766ad598d6f14b1cc39e1769b0faf3b9b6d92246368c96c9811fc6a06c6a",
+   "datetime": "2018-05-23T00:00:00Z",
+   "proj:code": "EPSG:4326",
+   "proj:shape": [
+    2160,
+    4320
+   ],
+   "proj:transform": [
+    0.08333333333333333,
+    0.0,
+    -180.0,
+    0.0,
+    -0.08333333333333333,
+    90.0
+   ],
+   "bands": [
+    {
+     "name": "red",
+     "data_type": "uint8"
+    },
+    {
+     "name": "green",
+     "data_type": "uint8"
+    },
+    {
+     "name": "blue",
+     "data_type": "uint8"
+    },
+    {
+     "name": "alpha",
+     "data_type": "uint8"
+    }
+   ]
+  },
+  "style-total": {
+   "href": "./styles/total.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Total road density, all types combined",
+   "description": "Total road density, all types combined in the publisher's five classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e).",
+   "roles": [
+    "style",
+    "default"
+   ],
+   "file:size": 1423,
+   "file:checksum": "1220f765cd36a278439bbdd005a2312c0ff43c464fa7a291d153818781f0ddd9b0ec"
+  },
+  "style-tp1": {
+   "href": "./styles/tp1.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Type 1 road density (highways)",
+   "description": "Type 1 road density (highways) in the publisher's five classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e).",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1405,
+   "file:checksum": "1220ea93037b8ab35a97fcb91b8a612cd95ce0bd815065005d882650b60d34e36999"
+  },
+  "style-tp2": {
+   "href": "./styles/tp2.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Type 2 road density (primary roads)",
+   "description": "Type 2 road density (primary roads) in the publisher's five classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e).",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1415,
+   "file:checksum": "1220e6877ed6dfdb2e188271003221c179175e772715735c120c46c4127745db755b"
+  },
+  "style-tp3": {
+   "href": "./styles/tp3.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Type 3 road density (secondary roads)",
+   "description": "Type 3 road density (secondary roads) in the publisher's five classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e).",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1419,
+   "file:checksum": "122031ca8ce2c8035ed609fe4fb97e258e79d397b14a7923c31cb5b8138b62649b38"
+  },
+  "style-tp4": {
+   "href": "./styles/tp4.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Type 4 road density (tertiary roads)",
+   "description": "Type 4 road density (tertiary roads) in the publisher's five classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e).",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1417,
+   "file:checksum": "1220cf1289a3d6ff43f62bf22566bca30549069eff93980107da16d88781b2e50641"
+  },
+  "style-tp5": {
+   "href": "./styles/tp5.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Type 5 road density (local roads)",
+   "description": "Type 5 road density (local roads) in the publisher's five classes (above 0 to 10 m/km² #fff3b0; 10 to 100 m/km² #fdbf5f; 100 to 250 m/km² #f4733a; 250 to 1,000 m/km² #c62a2f; over 1,000 m/km² #5c0a2e).",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1411,
+   "file:checksum": "1220899cf19c58f0c46f07a1b1f6d6ac2e8b2ce97c19de30f19384e964a12098f71f"
+  },
+  "thumbnail": {
+   "href": "./thumbnail.png",
+   "type": "image/png",
+   "title": "GRIP4 road density grids: default style, Europe, North Africa and the Middle East",
+   "description": "The total density overview, framed by tools/thumbnail_density.py, over Europe, North Africa and the Middle East, on the Esri World Light Gray Base basemap (Esri, HERE, Garmin, OpenStreetMap contributors).",
+   "roles": [
+    "thumbnail"
+   ],
+   "file:size": 233489,
+   "file:checksum": "1220d7e10e61a344a4b5967f2eba11490822943ea8849fba49febae87859d1d80c24"
+  }
+ },
+ "item_assets": {
+  "data": {
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "roles": [
+    "data"
+   ],
+   "title": "Grid, COG"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/grip4/road-density/collection.json",
+   "type": "application/json",
+   "title": "GRIP4 road density grids"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Collection README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Collection agent guide"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.globio.info/download-grip-dataset",
+   "type": "text/html",
+   "title": "GRIP global roads database download page (GLOBIO, PBL): original source"
+  },
+  {
+   "rel": "cite-as",
+   "href": "https://doi.org/10.5281/zenodo.6420961",
+   "type": "text/html",
+   "title": "DOI of GRIP4 on Zenodo (record 6420961)"
+  },
+  {
+   "rel": "related",
+   "href": "https://zenodo.org/records/6420961",
+   "type": "text/html",
+   "title": "Zenodo record 6420961: GRIP4, Version 4 - 2018"
+  },
+  {
+   "rel": "describedby",
+   "href": "https://doi.org/10.1088/1748-9326/aabd42",
+   "type": "text/html",
+   "title": "Meijer et al. (2018), Environmental Research Letters 13 064006"
+  },
+  {
+   "rel": "license",
+   "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "type": "text/html",
+   "title": "CC0 1.0, as the publisher states: \"GRIP4 is provided under a Creative Commons License (CC-0) and is free to use.\""
+  },
+  {
+   "rel": "license",
+   "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "type": "text/html",
+   "title": "Open Database License 1.0: OpenStreetMap-derived roads (GP_RSI 54), © OpenStreetMap contributors"
+  },
+  {
+   "rel": "item",
+   "href": "./land-area/land-area.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 land area per 5 arc-minute cell"
+  },
+  {
+   "rel": "item",
+   "href": "./total/total.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 total road density, all types combined"
+  },
+  {
+   "rel": "item",
+   "href": "./tp1/tp1.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 type 1 road density (highways)"
+  },
+  {
+   "rel": "item",
+   "href": "./tp2/tp2.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 type 2 road density (primary roads)"
+  },
+  {
+   "rel": "item",
+   "href": "./tp3/tp3.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 type 3 road density (secondary roads)"
+  },
+  {
+   "rel": "item",
+   "href": "./tp4/tp4.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 type 4 road density (tertiary roads)"
+  },
+  {
+   "rel": "item",
+   "href": "./tp5/tp5.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 type 5 road density (local roads)"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_density_total.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_density_total.zip on Zenodo: the ASCII grid zip this collection is converted from",
+   "file:size": 3641668,
+   "file:checksum": "1220782fe4b609befbb294528d2b7abce212df4d8f883c07775134fe9a6372dae7d9"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_density_tp1.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_density_tp1.zip on Zenodo: the ASCII grid zip this collection is converted from",
+   "file:size": 2057941,
+   "file:checksum": "12202eb37bafaf616471c2a8ba8e81dd1daa444b53481a692d44e564362b100218f8"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_density_tp2.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_density_tp2.zip on Zenodo: the ASCII grid zip this collection is converted from",
+   "file:size": 2461057,
+   "file:checksum": "122057478b7b7011beb0b4c7f6bcab4a8e6bbf13ae89db9b4e08133759ebb240d34f"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_density_tp3.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_density_tp3.zip on Zenodo: the ASCII grid zip this collection is converted from",
+   "file:size": 2824274,
+   "file:checksum": "1220b0f52abbc2903fd674f53154a564c50c851e73d1a8463958885acf260614e0af"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_density_tp4.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_density_tp4.zip on Zenodo: the ASCII grid zip this collection is converted from",
+   "file:size": 3030595,
+   "file:checksum": "1220ee9028c087b831a009508023a6a90fc33dc546f01af7c5c3701d335c5761cd37"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_density_tp5.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_density_tp5.zip on Zenodo: the ASCII grid zip this collection is converted from",
+   "file:size": 2204708,
+   "file:checksum": "12206b2a15ca318128a834caff642ebeebc4bafab9c58b2cacd5383eb8a69a1d0250"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/grip4/road-density/collection.json",
+   "type": "text/html",
+   "title": "GRIP4 road density grids in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/grip4",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/grip4/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/grip4",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ]
+}

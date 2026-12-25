@@ -1,0 +1,147 @@
+{
+ "version": 8,
+ "name": "GRIP4 roads: Road surface",
+ "metadata": {
+  "description": "Roads by `road_surface`: paved blue, gravel orange, dirt/sand brown; unspecified and the rare steel, wood, grass and undocumented codes light grey."
+ },
+ "sources": {
+  "roads": {
+   "type": "vector",
+   "url": "pmtiles://../roads.pmtiles",
+   "attribution": "GRIP4, Meijer et al. (2018), PBL; includes data © OpenStreetMap contributors (ODbL)"
+  }
+ },
+ "layers": [
+  {
+   "id": "surface-line",
+   "type": "line",
+   "source": "roads",
+   "source-layer": "roads",
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round",
+    "line-sort-key": [
+     "-",
+     6,
+     [
+      "get",
+      "GP_RTP"
+     ]
+    ]
+   },
+   "paint": {
+    "line-color": [
+     "match",
+     [
+      "get",
+      "road_surface"
+     ],
+     "Paved",
+     "#2c7bb6",
+     "Gravel",
+     "#fdae61",
+     "Dirt/Sand",
+     "#a6611a",
+     "#c7c7c7"
+    ],
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     [
+      "*",
+      0.4,
+      [
+       "match",
+       [
+        "get",
+        "GP_RTP"
+       ],
+       1,
+       2.2,
+       2,
+       1.6,
+       3,
+       1.2,
+       4,
+       0.9,
+       5,
+       0.6,
+       0.6
+      ]
+     ],
+     6,
+     [
+      "*",
+      0.7,
+      [
+       "match",
+       [
+        "get",
+        "GP_RTP"
+       ],
+       1,
+       2.2,
+       2,
+       1.6,
+       3,
+       1.2,
+       4,
+       0.9,
+       5,
+       0.6,
+       0.6
+      ]
+     ],
+     10,
+     [
+      "match",
+      [
+       "get",
+       "GP_RTP"
+      ],
+      1,
+      2.2,
+      2,
+      1.6,
+      3,
+      1.2,
+      4,
+      0.9,
+      5,
+      0.6,
+      0.6
+     ],
+     14,
+     [
+      "*",
+      2,
+      [
+       "match",
+       [
+        "get",
+        "GP_RTP"
+       ],
+       1,
+       2.2,
+       2,
+       1.6,
+       3,
+       1.2,
+       4,
+       0.9,
+       5,
+       0.6,
+       0.6
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

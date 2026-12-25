@@ -1,0 +1,98 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "europe",
+ "collection": "roads",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -24.529562,
+     5.707215
+    ],
+    [
+     105.58053,
+     5.707215
+    ],
+    [
+     105.58053,
+     71.163733
+    ],
+    [
+     -24.529562,
+     71.163733
+    ],
+    [
+     -24.529562,
+     5.707215
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -24.529562,
+  5.707215,
+  105.58053,
+  71.163733
+ ],
+ "properties": {
+  "title": "GRIP4 roads, region 4: Europe",
+  "description": "The GRIP4 roads of download region 4, Europe, one row per road feature of `GRIP4_region4.gdb`.",
+  "datetime": "2018-05-23T00:00:00Z",
+  "grip:region": 4,
+  "table:row_count": 8786966,
+  "updated": "2026-12-25T14:17:58Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./europe.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "GRIP4 roads, region 4: Europe, GeoParquet",
+   "description": "Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 1305684466,
+   "file:checksum": "1220b24e4e25f494ebf43dbe7d933833c1490ebf43eda50e19587a818206385294aa",
+   "table:row_count": 8786966,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/grip4/roads/europe/europe.json",
+   "type": "application/json",
+   "title": "GRIP4 roads, region 4: Europe"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.globio.info/download-grip-dataset",
+   "type": "text/html",
+   "title": "GRIP global roads database download page (GLOBIO, PBL): original source"
+  }
+ ]
+}

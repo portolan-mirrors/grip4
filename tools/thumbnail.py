@@ -137,7 +137,9 @@ def render(cid: str, data_dir: Path, port: int, size: int) -> Path | None:
     blank = {"version": 8, "sources": {}, "layers": [white]}
     bbox = frame(*FRAMES[cid])
     image = clip(port, render_style, bbox, size)
-    p, b = clip(port, probe, bbox, 256), clip(port, blank, bbox, 256)
+    # Probe at the thumbnail's own size, so at its zoom: at 256 px East Africa
+    # renders at zoom 2, where only the few highways are in the tiles.
+    p, b = clip(port, probe, bbox, size), clip(port, blank, bbox, size)
     if hashlib.sha256(p).digest() == hashlib.sha256(b).digest() or len(p) < len(b) * 1.15:
         print(f"{cid}: gate1=FAIL probe={len(p)} blank={len(b)}; the previous thumbnail stays")
         return None

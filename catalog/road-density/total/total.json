@@ -1,0 +1,140 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/raster/v2.0.0/schema.json",
+  "https://stac-extensions.github.io/render/v2.0.0/schema.json"
+ ],
+ "id": "total",
+ "collection": "road-density",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -180,
+     -90
+    ],
+    [
+     180,
+     -90
+    ],
+    [
+     180,
+     90
+    ],
+    [
+     -180,
+     90
+    ],
+    [
+     -180,
+     -90
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -180,
+  -90,
+  180,
+  90
+ ],
+ "properties": {
+  "title": "GRIP4 total road density, all types combined",
+  "description": "`grip4_total_dens_m_km2.asc` from `GRIP4_density_total.zip`: Total road density, all types combined, in metres of road per square kilometre of land per 5 arc-minute cell.",
+  "datetime": "2018-05-23T00:00:00Z",
+  "proj:code": "EPSG:4326",
+  "proj:shape": [
+   2160,
+   4320
+  ],
+  "proj:transform": [
+   0.08333333333333333,
+   0.0,
+   -180.0,
+   0.0,
+   -0.08333333333333333,
+   90.0
+  ],
+  "renders": {
+   "default": {
+    "title": "Road density, magma, 0 to 1,100.0 m/km² (denser shares the top colour)",
+    "assets": [
+     "data"
+    ],
+    "rescale": [
+     [
+      0,
+      1100.0
+     ]
+    ],
+    "colormap_name": "magma",
+    "nodata": -9999.0
+   }
+  },
+  "updated": "2026-12-25T14:17:58Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./total.tif",
+   "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+   "title": "Total road density, all types combined, COG (m/km2)",
+   "description": "Converted from the ASCII grid without changing a value: int32, nodata -9999 (no land), DEFLATE, internal overviews by averaging.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 3370905,
+   "file:checksum": "1220b032354d964db2816653349ebe2390cf711f313bc803878386d6c438dfce1c9a",
+   "bands": [
+    {
+     "data_type": "int32",
+     "nodata": -9999.0,
+     "unit": "m/km2",
+     "statistics": {
+      "minimum": 0.0,
+      "maximum": 330306.0,
+      "mean": 156.70731098103457,
+      "stddev": 837.6515742846616,
+      "valid_percent": 24.2843
+     },
+     "raster:spatial_resolution": 9265
+    }
+   ]
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 road density grids"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 road density grids"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/grip4/road-density/total/total.json",
+   "type": "application/json",
+   "title": "GRIP4 Total road density, all types combined"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.globio.info/download-grip-dataset",
+   "type": "text/html",
+   "title": "GRIP global roads database download page (GLOBIO, PBL): original source"
+  }
+ ]
+}

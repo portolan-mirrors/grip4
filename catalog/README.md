@@ -1,32 +1,24 @@
-# Example Catalog
+# GRIP4: Global Roads Inventory Project
 
-TODO(setup): replace this file. It is the front door to the published catalog,
-the page people land on at the public base URL. It is not the same document as
-the README in the repository root, which is never published.
+[Open in data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/grip4/catalog.json) · [Source repository](https://github.com/portolan-mirrors/grip4) · [Report a problem](https://github.com/portolan-mirrors/grip4/issues) · [Hosting repository](https://source.coop/portolan-mirrors/grip4)
 
-## What is here
+A Portolan mirror of GRIP4, the [Global Roads Inventory Project](https://www.globio.info/download-grip-dataset) of PBL Netherlands Environmental Assessment Agency (Meijer et al. 2018): a global road network harmonised from nearly 60 source datasets, and the road density grids derived from it. The publisher ships the roads as zipped file geodatabases and the grids as ASCII grids; this mirror holds them as GeoParquet partitioned by the publisher's seven download regions, with map tiles, and as COGs.
 
-TODO(setup): the datasets, in one paragraph. Say what each collection covers,
-the area and the time range, and what a reader can do with it.
+| Collection | Id | What a row or item is |
+|---|---|---|
+| [GRIP4 roads](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/grip4/roads/collection.json) ([README](roads/README.md)) | `roads` | one road feature; one item per download region |
+| [GRIP4 road density grids](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/grip4/road-density/collection.json) ([README](road-density/README.md)) | `road-density` | one grid: total, the five road types, land area |
 
-## License
+Row counts are `table:row_count` on the roads collection, regenerated at every sync. Start with the [agent guide](AGENTS.md).
 
-TODO(setup): the SPDX identifier, or `other` with a link to the terms. Say who
-holds the rights and what a reuser has to attribute.
+## Licence
 
-## Provenance
+The publisher states: "GRIP4 is provided under a Creative Commons License (CC-0) and is free to use." GRIP4 also includes roads from OpenStreetMap, which are © OpenStreetMap contributors under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). This mirror records both: `other` with links to CC0 1.0 and the ODbL on the roads, `CC0-1.0` on the grids, and the OpenStreetMap credit in every `attribution`. See the [roads README](roads/README.md#licence-and-openstreetmap).
 
-TODO(setup): where the data came from. Say whether this catalog is the official
-publication from the producing organization, or a mirror of someone else's data.
-If it is a mirror, link the upstream and say how often it syncs.
+## Citation
 
-## Access
+Meijer, J.R., Huijbregts, M.A.J., Schotten, C.G.J. and Schipper, A.M. (2018): Global patterns of current and future road infrastructure. Environmental Research Letters, 13-064006. Data: [Zenodo, DOI 10.5281/zenodo.6420961](https://doi.org/10.5281/zenodo.6420961).
 
-TODO(setup): one query someone can run without downloading anything, against a
-real published file. Run it before you paste it.
+## How this mirror stays current
 
-```sql
--- Example shape. Replace the URL and the columns with your own.
-INSTALL spatial; LOAD spatial; INSTALL httpfs; LOAD httpfs;
-SELECT count(*) FROM 'https://example.invalid/prefix/collection/data.parquet';
-```
+GRIP4 was published in 2018. A [scheduled workflow](https://github.com/portolan-mirrors/grip4/blob/main/.github/workflows/sync.yml) asks Zenodo once a week for the newest version of the GRIP concept record and compares the md5 of every file this mirror reads. When one moves, it rebuilds the affected data and republishes; otherwise it does nothing. See the [repository README](https://github.com/portolan-mirrors/grip4#how-this-mirror-stays-current).

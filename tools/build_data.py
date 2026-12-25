@@ -285,6 +285,26 @@ def pmtiles_header(path: Path) -> dict:
             "bounds": [round(minlon, 6), round(minlat, 6), round(maxlon, 6), round(maxlat, 6)]}
 
 
+# The PMTiles header's centre: tippecanoe puts it at the densest tile at the
+# maximum zoom; a viewer opening the archive should see the whole world.
+TILE_CENTER = (10.0, 20.0, 1)
+
+
+def set_center(path: Path, lon: float, lat: float, zoom: int) -> None:
+    """Rewrite the centre zoom and position of a PMTiles v3 header in place."""
+    import struct
+
+    with path.open("r+b") as f:
+        h = bytearray(f.read(127))
+        if h[:7] != b"PMTiles" or h[7] != 3:
+            raise SystemExit(f"{path} is not a PMTiles v3 archive")
+        h[118] = zoom
+        h[119:123] = struct.pack("<i", round(lon * 1e7))
+        h[123:127] = struct.pack("<i", round(lat * 1e7))
+        f.seek(0)
+        f.write(h)
+
+
 def build_tiles(con, parts: list[Path], out: Path, tmp: Path) -> dict:
     seq = tmp / "roads.geojsonl"
     sel = ", ".join(TILE_COLUMNS)
@@ -299,6 +319,7 @@ def build_tiles(con, parts: list[Path], out: Path, tmp: Path) -> dict:
            "--attribution", grip.TILE_ATTRIBUTION, *TILE_ARGS, str(seq)]
     subprocess.run(cmd, check=True)
     seq.unlink()
+    set_center(tmp_out, *TILE_CENTER)
     tmp_out.replace(out)
     return {"file:size": out.stat().st_size, "file:checksum": file_multihash(out),
             "layer": "roads", "columns": TILE_COLUMNS + ["length_m"], **pmtiles_header(out),

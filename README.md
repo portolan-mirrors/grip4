@@ -29,7 +29,7 @@ More recipes are in the agent guides: [catalog](catalog/AGENTS.md), [roads](cata
 
 ## Licence and citation
 
-The publisher states, on the [GLOBIO download page](https://www.globio.info/download-grip-dataset) and in the Zenodo record description: "GRIP4 is provided under a Creative Commons License (CC-0) and is free to use." The Zenodo record's licence field says CC BY 4.0. GRIP4 also includes roads from OpenStreetMap (`GP_RSI` = 54), which are © OpenStreetMap contributors under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). This mirror records `CC0-1.0 AND ODbL-1.0` on the roads and `CC0-1.0` on the density grids. Every collection credits OpenStreetMap contributors in `attribution`.
+The publisher states, on the [GLOBIO download page](https://www.globio.info/download-grip-dataset) and in the Zenodo record description: "GRIP4 is provided under a Creative Commons License (CC-0) and is free to use." The Zenodo record's licence field says CC BY 4.0. GRIP4 also includes roads from OpenStreetMap (`GP_RSI` = 54), which are © OpenStreetMap contributors under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). This mirror records the roads as `other` with links to CC0 1.0 and the ODbL 1.0, and `CC0-1.0` on the density grids. Every collection credits OpenStreetMap contributors in `attribution`.
 
 Cite: Meijer, J.R., Huijbregts, M.A.J., Schotten, C.G.J. and Schipper, A.M. (2018): Global patterns of current and future road infrastructure. Environmental Research Letters, 13-064006.
 

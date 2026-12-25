@@ -1,0 +1,146 @@
+{
+ "version": 8,
+ "name": "GRIP4 roads: OpenStreetMap or another source",
+ "metadata": {
+  "description": "Roads taken from OpenStreetMap (`GP_RSI` 54, ODbL) in purple; roads from the other 52 sources in green."
+ },
+ "sources": {
+  "roads": {
+   "type": "vector",
+   "url": "pmtiles://../roads.pmtiles",
+   "attribution": "GRIP4, Meijer et al. (2018), PBL; includes data © OpenStreetMap contributors (ODbL)"
+  }
+ },
+ "layers": [
+  {
+   "id": "source-line",
+   "type": "line",
+   "source": "roads",
+   "source-layer": "roads",
+   "layout": {
+    "line-cap": "round",
+    "line-join": "round",
+    "line-sort-key": [
+     "-",
+     6,
+     [
+      "get",
+      "GP_RTP"
+     ]
+    ]
+   },
+   "paint": {
+    "line-color": [
+     "case",
+     [
+      "==",
+      [
+       "get",
+       "source_name"
+      ],
+      "OpenStreetmap (OSM)"
+     ],
+     "#7b3294",
+     "#1b7837"
+    ],
+    "line-width": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     0,
+     [
+      "*",
+      0.4,
+      [
+       "match",
+       [
+        "get",
+        "GP_RTP"
+       ],
+       1,
+       2.2,
+       2,
+       1.6,
+       3,
+       1.2,
+       4,
+       0.9,
+       5,
+       0.6,
+       0.6
+      ]
+     ],
+     6,
+     [
+      "*",
+      0.7,
+      [
+       "match",
+       [
+        "get",
+        "GP_RTP"
+       ],
+       1,
+       2.2,
+       2,
+       1.6,
+       3,
+       1.2,
+       4,
+       0.9,
+       5,
+       0.6,
+       0.6
+      ]
+     ],
+     10,
+     [
+      "match",
+      [
+       "get",
+       "GP_RTP"
+      ],
+      1,
+      2.2,
+      2,
+      1.6,
+      3,
+      1.2,
+      4,
+      0.9,
+      5,
+      0.6,
+      0.6
+     ],
+     14,
+     [
+      "*",
+      2,
+      [
+       "match",
+       [
+        "get",
+        "GP_RTP"
+       ],
+       1,
+       2.2,
+       2,
+       1.6,
+       3,
+       1.2,
+       4,
+       0.9,
+       5,
+       0.6,
+       0.6
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

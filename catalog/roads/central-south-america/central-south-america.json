@@ -1,0 +1,98 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "central-south-america",
+ "collection": "roads",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -117.124173,
+     -55.05522
+    ],
+    [
+     -32.40022,
+     -55.05522
+    ],
+    [
+     -32.40022,
+     32.718276
+    ],
+    [
+     -117.124173,
+     32.718276
+    ],
+    [
+     -117.124173,
+     -55.05522
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -117.124173,
+  -55.05522,
+  -32.40022,
+  32.718276
+ ],
+ "properties": {
+  "title": "GRIP4 roads, region 2: Central and South America",
+  "description": "The GRIP4 roads of download region 2, Central and South America, one row per road feature of `GRIP4_region2.gdb`.",
+  "datetime": "2018-05-23T00:00:00Z",
+  "grip:region": 2,
+  "table:row_count": 3083547,
+  "updated": "2026-12-25T14:17:58Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./central-south-america.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "GRIP4 roads, region 2: Central and South America, GeoParquet",
+   "description": "Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 460653997,
+   "file:checksum": "122044d5b1db00128dd105906d8b70790f0bfea7b6b57ae5c279ffd723fe475931f4",
+   "table:row_count": 3083547,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/grip4/roads/central-south-america/central-south-america.json",
+   "type": "application/json",
+   "title": "GRIP4 roads, region 2: Central and South America"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.globio.info/download-grip-dataset",
+   "type": "text/html",
+   "title": "GRIP global roads database download page (GLOBIO, PBL): original source"
+  }
+ ]
+}

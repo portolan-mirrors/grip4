@@ -57,7 +57,10 @@ OSM_SOURCE_ID = 54
 ROOT_TITLE = "GRIP4: Global Roads Inventory Project"
 TITLES = {"roads": "GRIP4 roads", "road-density": "GRIP4 road density grids"}
 COLLECTIONS = ("roads", "road-density")
-LICENSES = {"roads": "CC0-1.0 AND ODbL-1.0", "road-density": "CC0-1.0"}
+# STAC takes one SPDX id or "other": the roads are CC0 by the publisher's
+# statement and ODbL where they come from OpenStreetMap, so "other" with both
+# licence links; the grids are a produced work, CC0 by the same statement.
+LICENSES = {"roads": "other", "road-density": "CC0-1.0"}
 ATTRIBUTION = ("GRIP4: Meijer, J.R., Huijbregts, M.A.J., Schotten, C.G.J. and Schipper, "
                "A.M. (2018), Global patterns of current and future road infrastructure, "
                "Environmental Research Letters 13-064006; data from PBL Netherlands "
@@ -548,7 +551,7 @@ def roads_readme(c: dict, rep: dict, rec: dict, codes: dict) -> str:
 
 The publisher describes GRIP as follows: "The Global Roads Inventory Project (GRIP) dataset was developed to provide a more recent and consistent global roads dataset for use in global environmental and biodiversity assessment models like GLOBIO." It "is mainly aimed at providing a roads dataset that is easily usable for scientific global environmental and biodiversity modelling projects", and "The UNSDI-Transportation datamodel was applied for harmonization of the individual source datasets" ([GLOBIO download page]({grip.GLOBIO_PAGE})). The paper says that "In the Global Roads Inventory Project we gathered, harmonized and integrated nearly 60 geospatial datasets on road infrastructure into a global roads dataset" ([Zenodo record]({record_page(rec)})).
 
-This mirror holds GRIP4, "{rec['version']}" on Zenodo ([DOI {rec['doi']}](https://doi.org/{rec['doi']})), one row per road feature of the regional file geodatabases. The row count is `table:row_count` in [collection.json](collection.json), and the length of every row is `length_m`; both come from the data and are regenerated at every sync.
+This mirror holds GRIP4, version `{rec['version']}` on Zenodo ([DOI {rec['doi']}](https://doi.org/{rec['doi']})), one row per road feature of the regional file geodatabases. The row count is `table:row_count` in [collection.json](collection.json), and the length of every row is `length_m`; both come from the data and are regenerated at every sync.
 
 ## Uses and limits of use
 
@@ -558,7 +561,7 @@ This mirror holds GRIP4, "{rec['version']}" on Zenodo ([DOI {rec['doi']}](https:
 
 ## Licence and OpenStreetMap
 
-The publisher states: "{PUBLISHER_LICENCE}" ([GLOBIO download page]({grip.GLOBIO_PAGE}); the Zenodo record description says the same, while the record's licence field reads CC BY 4.0). The publisher also says that "GRIP4 is based on many different sources (including OpenStreetMap) and to the best of our ability we have verified their public availability". OpenStreetMap data is © OpenStreetMap contributors and is available under the [Open Database License]({ODBL_URL}) ([copyright page]({OSM_COPYRIGHT})). The roads with `GP_RSI` = 54 come from OpenStreetMap; the [agent guide](AGENTS.md) has the query for their share. This mirror therefore records the licence as `{LICENSES['roads']}`: treat the OpenStreetMap-derived roads as ODbL (attribute OpenStreetMap contributors, and share a derived database under the ODbL), and the rest under the publisher's CC0 statement. This is not legal advice.
+The publisher states: "{PUBLISHER_LICENCE}" ([GLOBIO download page]({grip.GLOBIO_PAGE}); the Zenodo record description says the same, while the record's licence field reads CC BY 4.0). The publisher also says that "GRIP4 is based on many different sources (including OpenStreetMap) and to the best of our ability we have verified their public availability". OpenStreetMap data is © OpenStreetMap contributors and is available under the [Open Database License]({ODBL_URL}) ([copyright page]({OSM_COPYRIGHT})). The roads with `GP_RSI` = 54 come from OpenStreetMap; the [agent guide](AGENTS.md) has the query for their share. This mirror therefore records the licence as `other`, with a `license` link to each of CC0 1.0 and the ODbL 1.0: treat the OpenStreetMap-derived roads as ODbL (attribute OpenStreetMap contributors, and share a derived database under the ODbL), and the rest under the publisher's CC0 statement. This is not legal advice.
 
 ## Partitions
 
@@ -753,7 +756,7 @@ def density_collection(rep: dict, up: dict, items: list[dict], mirror: dict) -> 
     ]
     return {
         "type": "Collection", "stac_version": STAC,
-        "stac_extensions": [PORTOLAN, FILE_EXT, PROJ_EXT, RASTER_EXT, RENDER_EXT],
+        "stac_extensions": [PORTOLAN, FILE_EXT, PROJ_EXT, RENDER_EXT],
         "id": "road-density", "title": TITLES["road-density"],
         "description": (
             "Global road density grids that PBL derived from the GRIP4 roads: metres of road "
@@ -814,7 +817,7 @@ def density_readme(c: dict, rep: dict, rec: dict) -> str:
 
 ## Uses and limits of use
 
-- Mapping and modelling road pressure at a global scale, without reading the 25 million road features: the publisher made the grids "to enable easier usage of the GRIP data" (GLOBIO download page).
+- Mapping and modelling road pressure at a global scale, without reading the road vectors: the publisher made the grids "to enable easier usage of the GRIP data" (GLOBIO download page).
 - Not for local analysis: a cell is about 8 km wide.
 - The density is per km² of land in the cell, so coastal cells with little land can show very high values; multiply by the `land-area` grid to get metres of road per cell.
 
@@ -882,7 +885,7 @@ Row counts are `table:row_count` on the roads collection, regenerated at every s
 
 ## Licence
 
-The publisher states: "{PUBLISHER_LICENCE}" GRIP4 also includes roads from OpenStreetMap, which are © OpenStreetMap contributors under the [ODbL]({ODBL_URL}). This mirror records both: `{LICENSES['roads']}` on the roads and `{LICENSES['road-density']}` on the grids, and the OpenStreetMap credit in every `attribution`. See the [roads README](roads/README.md#licence-and-openstreetmap).
+The publisher states: "{PUBLISHER_LICENCE}" GRIP4 also includes roads from OpenStreetMap, which are © OpenStreetMap contributors under the [ODbL]({ODBL_URL}). This mirror records both: `other` with links to CC0 1.0 and the ODbL on the roads, `{LICENSES['road-density']}` on the grids, and the OpenStreetMap credit in every `attribution`. See the [roads README](roads/README.md#licence-and-openstreetmap).
 
 ## Citation
 

@@ -1,0 +1,98 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "oceania",
+ "collection": "roads",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.99942,
+     -49.36545
+    ],
+    [
+     180.0,
+     -49.36545
+    ],
+    [
+     180.0,
+     15.26904
+    ],
+    [
+     -179.99942,
+     15.26904
+    ],
+    [
+     -179.99942,
+     -49.36545
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.99942,
+  -49.36545,
+  180.0,
+  15.26904
+ ],
+ "properties": {
+  "title": "GRIP4 roads, region 7: Oceania",
+  "description": "The GRIP4 roads of download region 7, Oceania, one row per road feature of `GRIP4_region7.gdb`.",
+  "datetime": "2018-05-23T00:00:00Z",
+  "grip:region": 7,
+  "table:row_count": 396271,
+  "updated": "2026-12-25T14:17:58Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./oceania.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "GRIP4 roads, region 7: Oceania, GeoParquet",
+   "description": "Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 56914191,
+   "file:checksum": "1220d8c290c154b7062a197f816bf7fd947dbc5af43611334b53dab4a6d82944b54a",
+   "table:row_count": 396271,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/grip4/roads/oceania/oceania.json",
+   "type": "application/json",
+   "title": "GRIP4 roads, region 7: Oceania"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.globio.info/download-grip-dataset",
+   "type": "text/html",
+   "title": "GRIP global roads database download page (GLOBIO, PBL): original source"
+  }
+ ]
+}

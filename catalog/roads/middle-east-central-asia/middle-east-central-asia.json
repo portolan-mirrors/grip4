@@ -1,0 +1,98 @@
+{
+ "type": "Feature",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json"
+ ],
+ "id": "middle-east-central-asia",
+ "collection": "roads",
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -179.99942,
+     12.33828
+    ],
+    [
+     180.0,
+     12.33828
+    ],
+    [
+     180.0,
+     73.83582
+    ],
+    [
+     -179.99942,
+     73.83582
+    ],
+    [
+     -179.99942,
+     12.33828
+    ]
+   ]
+  ]
+ },
+ "bbox": [
+  -179.99942,
+  12.33828,
+  180.0,
+  73.83582
+ ],
+ "properties": {
+  "title": "GRIP4 roads, region 5: Middle East and Central Asia",
+  "description": "The GRIP4 roads of download region 5, Middle East and Central Asia, one row per road feature of `GRIP4_region5.gdb`.",
+  "datetime": "2018-05-23T00:00:00Z",
+  "grip:region": 5,
+  "table:row_count": 1354055,
+  "updated": "2026-12-25T14:17:58Z"
+ },
+ "assets": {
+  "data": {
+   "href": "./middle-east-central-asia.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "GRIP4 roads, region 5: Middle East and Central Asia, GeoParquet",
+   "description": "Columns are described in `table:columns` of the collection.",
+   "roles": [
+    "data"
+   ],
+   "file:size": 131844836,
+   "file:checksum": "1220c46ed9b655673fabac7e88ea0a2ffb716fb7550013873cdb3c6f9f71dee6a619",
+   "table:row_count": 1354055,
+   "table:primary_geometry": "geometry"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../../catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "parent",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "collection",
+   "href": "../collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/grip4/roads/middle-east-central-asia/middle-east-central-asia.json",
+   "type": "application/json",
+   "title": "GRIP4 roads, region 5: Middle East and Central Asia"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.globio.info/download-grip-dataset",
+   "type": "text/html",
+   "title": "GRIP global roads database download page (GLOBIO, PBL): original source"
+  }
+ ]
+}

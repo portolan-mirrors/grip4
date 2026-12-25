@@ -1,39 +1,115 @@
 {
-  "type": "Catalog",
-  "stac_version": "1.1.0",
-  "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
-  ],
-  "id": "example-catalog",
-  "title": "Example Catalog",
-  "description": "TODO(setup): one or two sentences saying what this catalog holds, who produced the data, and who it is for. A person and an agent both read this first.",
-  "links": [
-    {
-      "rel": "root",
-      "href": "./catalog.json",
-      "type": "application/json"
-    },
-    {
-      "rel": "describedby",
-      "href": "./README.md",
-      "type": "text/markdown",
-      "title": "Catalog README"
-    },
-    {
-      "rel": "agents",
-      "href": "./AGENTS.md",
-      "type": "text/markdown",
-      "title": "Catalog agent guide"
-    },
-    {
-      "rel": "vcs",
-      "href": "https://github.com/TODO(setup)",
-      "title": "Source repository"
-    },
-    {
-      "rel": "issues",
-      "href": "https://github.com/TODO(setup)/issues",
-      "title": "Issue tracker"
-    }
-  ]
+ "type": "Catalog",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
+ ],
+ "id": "grip4",
+ "title": "GRIP4: Global Roads Inventory Project",
+ "description": "Mirror of GRIP4, the [Global Roads Inventory Project](https://www.globio.info/download-grip-dataset) of PBL Netherlands Environmental Assessment Agency: the global road network (25.8 million road features from nearly 60 sources, OpenStreetMap the largest) as GeoParquet partitioned by the publisher's seven regions with map tiles, and the 5 arc-minute road density grids as COGs. The publisher states CC0; the OpenStreetMap-derived roads are ODbL. Start with the [agent guide](AGENTS.md).",
+ "updated": "2026-12-25T14:17:58Z",
+ "links": [
+  {
+   "rel": "root",
+   "href": "./catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/grip4/catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Catalog README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Catalog agent guide"
+  },
+  {
+   "rel": "icon",
+   "href": "./_assets/icon.png",
+   "type": "image/png",
+   "title": "A road network motif (drawn for this mirror, not a PBL or GLOBIO logo)"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.globio.info/download-grip-dataset",
+   "type": "text/html",
+   "title": "GRIP global roads database download page (GLOBIO, PBL): original source"
+  },
+  {
+   "rel": "cite-as",
+   "href": "https://doi.org/10.5281/zenodo.6420961",
+   "type": "text/html",
+   "title": "DOI of GRIP4 on Zenodo (record 6420961)"
+  },
+  {
+   "rel": "related",
+   "href": "https://zenodo.org/records/6420961",
+   "type": "text/html",
+   "title": "Zenodo record 6420961: GRIP4, Version 4 - 2018"
+  },
+  {
+   "rel": "describedby",
+   "href": "https://doi.org/10.1088/1748-9326/aabd42",
+   "type": "text/html",
+   "title": "Meijer et al. (2018), Environmental Research Letters 13 064006"
+  },
+  {
+   "rel": "license",
+   "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "type": "text/html",
+   "title": "CC0 1.0, as the publisher states: \"GRIP4 is provided under a Creative Commons License (CC-0) and is free to use.\""
+  },
+  {
+   "rel": "license",
+   "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "type": "text/html",
+   "title": "Open Database License 1.0: OpenStreetMap-derived roads (GP_RSI 54), © OpenStreetMap contributors"
+  },
+  {
+   "rel": "child",
+   "href": "./roads/collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "child",
+   "href": "./road-density/collection.json",
+   "type": "application/json",
+   "title": "GRIP4 road density grids"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/grip4/catalog.json",
+   "type": "text/html",
+   "title": "GRIP4: Global Roads Inventory Project in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/grip4",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/grip4/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/grip4",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ]
 }

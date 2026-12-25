@@ -1,0 +1,529 @@
+{
+ "type": "Collection",
+ "stac_version": "1.1.0",
+ "stac_extensions": [
+  "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+  "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+  "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+  "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+ ],
+ "id": "roads",
+ "title": "GRIP4 roads",
+ "description": "The road network of GRIP4, the [Global Roads Inventory Project](https://www.globio.info/download-grip-dataset) of PBL Netherlands Environmental Assessment Agency: road centrelines from nearly 60 government, research, UN and volunteered datasets (OpenStreetMap the largest), harmonised to five road types with surface, seasonal access, country and source attributes. One GeoParquet per GRIP download region, with map tiles of all regions. Part of the data is from OpenStreetMap under the ODbL: read the licence notes in the [agent guide](AGENTS.md) before you redistribute it.",
+ "license": "other",
+ "keywords": [
+  "GRIP",
+  "GRIP4",
+  "roads",
+  "road network",
+  "transport",
+  "infrastructure",
+  "GLOBIO",
+  "OpenStreetMap",
+  "global"
+ ],
+ "providers": [
+  {
+   "name": "PBL Netherlands Environmental Assessment Agency (GLOBIO team)",
+   "description": "Gathered, harmonised and integrated the GRIP4 roads (Meijer, Huijbregts, Schotten and Schipper, 2018) and publishes them on the GLOBIO website, the PBL data portal and Zenodo.",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://www.globio.info/download-grip-dataset"
+  },
+  {
+   "name": "OpenStreetMap contributors",
+   "description": "Source of the roads with `GP_RSI` 54, the largest of GRIP4's 53 sources; OpenStreetMap data is available under the Open Database License (ODbL).",
+   "roles": [
+    "producer",
+    "licensor"
+   ],
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  {
+   "name": "Portolan Mirrors",
+   "description": "Converts the regional file geodatabases to region-partitioned GeoParquet with decoded labels and geodesic lengths, builds PMTiles, styles and documentation, and hosts the mirror on Source Cooperative.",
+   "roles": [
+    "processor",
+    "host"
+   ],
+   "url": "https://github.com/portolan-mirrors/grip4",
+   "email": "nissim@radiant.earth"
+  }
+ ],
+ "attribution": "GRIP4: Meijer, J.R., Huijbregts, M.A.J., Schotten, C.G.J. and Schipper, A.M. (2018), Global patterns of current and future road infrastructure, Environmental Research Letters 13-064006; data from PBL Netherlands Environmental Assessment Agency (GLOBIO). Includes data © OpenStreetMap contributors, available under the Open Database License (ODbL).",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     -179.99942,
+     -55.05522,
+     180.0,
+     73.83582
+    ],
+    [
+     -166.5565,
+     17.936852,
+     -52.64735,
+     71.307227
+    ],
+    [
+     -117.124173,
+     -55.05522,
+     -32.40022,
+     32.718276
+    ],
+    [
+     -25.33488,
+     -37.09558,
+     57.80508,
+     37.333738
+    ],
+    [
+     -24.529562,
+     5.707215,
+     105.58053,
+     71.163733
+    ],
+    [
+     -179.99942,
+     12.33828,
+     180.0,
+     73.83582
+    ],
+    [
+     60.49997,
+     -10.937162,
+     155.8754,
+     53.949989
+    ],
+    [
+     -179.99942,
+     -49.36545,
+     180.0,
+     15.26904
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     "2018-05-23T00:00:00Z",
+     "2018-05-23T00:00:00Z"
+    ]
+   ]
+  }
+ },
+ "updated": "2026-12-25T14:17:58Z",
+ "grip:version": "Version 4 - 2018",
+ "grip:zenodo_record": "6420961",
+ "grip:doi": "10.5281/zenodo.6420961",
+ "processing_notes": "tools/fetch.py downloads the seven `GRIP4_Region<n>_vector_fgdb.zip` files of Zenodo record 6420961 (or the same files from the PBL data portal), serially, each checked against the md5 Zenodo lists. tools/build_data.py reads each regional file geodatabase with DuckDB spatial, checks that OBJECTID is unique, that every row's gp_gripreg is the region of its file (so the seven files do not overlap), that every geometry is a non-empty MULTILINESTRING and every GP_RTP value is in the code list, keeps every upstream column and value, adds `length_m` (ST_Length_Spheroid), label columns decoded with the publisher's code list (GRIP4_AttributeDescription.xlsx, read by tools/codes.py) and a bbox covering column, and writes each region as GeoParquet 1.1 (zstd) sorted on a Hilbert curve; `gpio check all` must pass. tippecanoe writes the PMTiles (zoom 0 to 12, arguments -Z0 -z12 --simplification=4 -j {\"*\": [\"any\", [\"all\", [\">=\", \"$zoom\", 0], [\"==\", \"GP_RTP\", 1]], [\"all\", [\">=\", \"$zoom\", 3], [\"==\", \"GP_RTP\", 2]], [\"all\", [\">=\", \"$zoom\", 5], [\"==\", \"GP_RTP\", 3]], [\"all\", [\">=\", \"$zoom\", 7], [\"==\", \"GP_RTP\", 4]], [\"all\", [\">=\", \"$zoom\", 9], [\"==\", \"GP_RTP\", 5]], [\">=\", \"$zoom\", 9]]} --drop-smallest-as-needed --maximum-tile-bytes=1500000). A weekly sync asks Zenodo for the newest version of concept record 6420960 and rebuilds only when a file's md5 moves.",
+ "assets": {
+  "items": {
+   "href": "./items.parquet",
+   "type": "application/vnd.apache.parquet",
+   "title": "Item index (stac-geoparquet)",
+   "description": "One row per region item, with its assets and extents: the stac-geoparquet mirror of the item JSON.",
+   "roles": [
+    "collection-mirror"
+   ],
+   "file:size": 14616,
+   "file:checksum": "1220ae7504aa3cb0b4ac6abc692cef1a2c56c807323d864336ae7b060c6dac97c928"
+  },
+  "pmtiles": {
+   "href": "./roads.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "GRIP4 roads, all regions, PMTiles (layer: roads)",
+   "description": "Vector tiles, zoom 0 to 12, of every region. Carries `OBJECTID`, `GP_RTP`, `road_type`, `road_surface`, `country`, `source_name`, `GP_RSY`, `gp_gripreg`, `length_m`; query the GeoParquet for the other columns.",
+   "roles": [
+    "visual",
+    "overview"
+   ],
+   "file:size": 3179728555,
+   "file:checksum": "1220919ab4178ea2a6026992b7263da213025d24d084ca617724f7d21c41063f9822",
+   "pmtiles:layers": [
+    "roads"
+   ]
+  },
+  "code-list": {
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_AttributeDescription.xlsx/content",
+   "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "title": "GRIP4 attribute description (code list), Zenodo",
+   "description": "The publisher's code list for every coded column, the 53 road sources with their URLs and categories, and the country codes.",
+   "roles": [
+    "metadata"
+   ],
+   "file:size": 23947,
+   "file:checksum": "122038ced93e91000179bd398df7e2d919b234d37c178532a21c12651ecbeb901a51"
+  },
+  "style-road-type": {
+   "href": "./styles/road-type.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Road type",
+   "description": "Roads coloured and widened by `GP_RTP`: highways red, primary orange, secondary green, tertiary blue, local grey. Highways show from zoom 0, primary roads from zoom 3, secondary from 5, tertiary from 7 and local roads from 9.",
+   "roles": [
+    "style",
+    "default"
+   ],
+   "file:size": 2083,
+   "file:checksum": "1220bdcd2f2547c8ed3a48e4c876dbd152dbdb39c7ce4f90062067bcbdd357fc94e2"
+  },
+  "style-surface": {
+   "href": "./styles/surface.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "Road surface",
+   "description": "Roads by `road_surface`: paved blue, gravel orange, dirt/sand brown; unspecified and the rare steel, wood, grass and undocumented codes light grey.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1987,
+   "file:checksum": "12200c96007fae9c7f25b7a3232e1eaa109ce3ec81925552bcef5b6462fe2c2ed630"
+  },
+  "style-source": {
+   "href": "./styles/source.json",
+   "type": "application/vnd.mapbox.style+json",
+   "title": "OpenStreetMap or another source",
+   "description": "Roads taken from OpenStreetMap (`GP_RSI` 54, ODbL) in purple; roads from the other 52 sources in green.",
+   "roles": [
+    "style"
+   ],
+   "file:size": 1939,
+   "file:checksum": "122013c9042b9048a449d2ac54f55ebb093d7bbcbc9c036c7d20237753d602985ed6"
+  },
+  "thumbnail": {
+   "href": "./thumbnail.png",
+   "type": "image/png",
+   "title": "GRIP4 roads: default style, East Africa",
+   "description": "Render of the default style with chiitiler (tools/thumbnail.py) over East Africa, on the Esri World Light Gray Base basemap (Esri, HERE, Garmin, OpenStreetMap contributors).",
+   "roles": [
+    "thumbnail"
+   ],
+   "file:size": 203500,
+   "file:checksum": "12200299c59e8c079cc93f437a676d644181b14d76ed2866a9ab6a59572564676736"
+  }
+ },
+ "item_assets": {
+  "data": {
+   "type": "application/vnd.apache.parquet",
+   "roles": [
+    "data"
+   ],
+   "title": "Region partition, GeoParquet"
+  }
+ },
+ "links": [
+  {
+   "rel": "root",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "parent",
+   "href": "../catalog.json",
+   "type": "application/json",
+   "title": "GRIP4: Global Roads Inventory Project"
+  },
+  {
+   "rel": "self",
+   "href": "https://data.source.coop/portolan-mirrors/grip4/roads/collection.json",
+   "type": "application/json",
+   "title": "GRIP4 roads"
+  },
+  {
+   "rel": "describedby",
+   "href": "./README.md",
+   "type": "text/markdown",
+   "title": "Collection README"
+  },
+  {
+   "rel": "agents",
+   "href": "./AGENTS.md",
+   "type": "text/markdown",
+   "title": "Collection agent guide"
+  },
+  {
+   "rel": "via",
+   "href": "https://www.globio.info/download-grip-dataset",
+   "type": "text/html",
+   "title": "GRIP global roads database download page (GLOBIO, PBL): original source"
+  },
+  {
+   "rel": "cite-as",
+   "href": "https://doi.org/10.5281/zenodo.6420961",
+   "type": "text/html",
+   "title": "DOI of GRIP4 on Zenodo (record 6420961)"
+  },
+  {
+   "rel": "related",
+   "href": "https://zenodo.org/records/6420961",
+   "type": "text/html",
+   "title": "Zenodo record 6420961: GRIP4, Version 4 - 2018"
+  },
+  {
+   "rel": "describedby",
+   "href": "https://doi.org/10.1088/1748-9326/aabd42",
+   "type": "text/html",
+   "title": "Meijer et al. (2018), Environmental Research Letters 13 064006"
+  },
+  {
+   "rel": "license",
+   "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "type": "text/html",
+   "title": "CC0 1.0, as the publisher states: \"GRIP4 is provided under a Creative Commons License (CC-0) and is free to use.\""
+  },
+  {
+   "rel": "license",
+   "href": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "type": "text/html",
+   "title": "Open Database License 1.0: OpenStreetMap-derived roads (GP_RSI 54), © OpenStreetMap contributors"
+  },
+  {
+   "rel": "item",
+   "href": "./africa/africa.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 roads, region 3: Africa"
+  },
+  {
+   "rel": "item",
+   "href": "./central-south-america/central-south-america.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 roads, region 2: Central and South America"
+  },
+  {
+   "rel": "item",
+   "href": "./europe/europe.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 roads, region 4: Europe"
+  },
+  {
+   "rel": "item",
+   "href": "./middle-east-central-asia/middle-east-central-asia.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 roads, region 5: Middle East and Central Asia"
+  },
+  {
+   "rel": "item",
+   "href": "./north-america/north-america.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 roads, region 1: North America"
+  },
+  {
+   "rel": "item",
+   "href": "./oceania/oceania.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 roads, region 7: Oceania"
+  },
+  {
+   "rel": "item",
+   "href": "./south-east-asia/south-east-asia.json",
+   "type": "application/geo+json",
+   "title": "GRIP4 roads, region 6: South and East Asia"
+  },
+  {
+   "rel": "pmtiles",
+   "href": "./roads.pmtiles",
+   "type": "application/vnd.pmtiles",
+   "title": "GRIP4 roads, PMTiles (layer: roads)",
+   "pmtiles:layers": [
+    "roads"
+   ]
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_Region1_vector_fgdb.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_Region1_vector_fgdb.zip on Zenodo: the regional file geodatabase this collection is converted from",
+   "file:size": 525425082,
+   "file:checksum": "122064147864a89bc2de7146139228c76bb1d87d7ddb2791c106fd75a2e3cd9aab24"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_Region2_vector_fgdb.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_Region2_vector_fgdb.zip on Zenodo: the regional file geodatabase this collection is converted from",
+   "file:size": 281611204,
+   "file:checksum": "122040c28b90aa5ffdeca3e1b71af9de7448ca3f686235861be9558904c3adb368aa"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_Region3_vector_fgdb.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_Region3_vector_fgdb.zip on Zenodo: the regional file geodatabase this collection is converted from",
+   "file:size": 125308698,
+   "file:checksum": "1220086b1b7bc7dc340980a1f9196ca8acb441d8afb60d31ca4c8e1041b9cc87f6ab"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_Region4_vector_fgdb.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_Region4_vector_fgdb.zip on Zenodo: the regional file geodatabase this collection is converted from",
+   "file:size": 811327404,
+   "file:checksum": "122081e21793bdb0d4e9e93cf88719bab8ef54371a3d4e6b6803c1faecd841f9c553"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_Region5_vector_fgdb.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_Region5_vector_fgdb.zip on Zenodo: the regional file geodatabase this collection is converted from",
+   "file:size": 104967102,
+   "file:checksum": "1220288fc9afd843df6d459b70e55c9bba30dd9dae4834d38d1f97640b6dbcd58617"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_Region6_vector_fgdb.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_Region6_vector_fgdb.zip on Zenodo: the regional file geodatabase this collection is converted from",
+   "file:size": 450259107,
+   "file:checksum": "122012a0b60056f9e8de9195b9a8d7a748d052ec94d08dc8db5ef98510120ac4d45e"
+  },
+  {
+   "rel": "derived_from",
+   "href": "https://zenodo.org/api/records/6420961/files/GRIP4_Region7_vector_fgdb.zip/content",
+   "type": "application/zip",
+   "title": "GRIP4_Region7_vector_fgdb.zip on Zenodo: the regional file geodatabase this collection is converted from",
+   "file:size": 38337133,
+   "file:checksum": "12203a44468966be6ef380dd2db39b5436edad76c94ba619694abd220f4fa53e9a70"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/grip4/roads/collection.json",
+   "type": "text/html",
+   "title": "GRIP4 roads in the Portolan data browser"
+  },
+  {
+   "rel": "vcs",
+   "href": "https://github.com/portolan-mirrors/grip4",
+   "type": "text/html",
+   "title": "Source repository"
+  },
+  {
+   "rel": "issues",
+   "href": "https://github.com/portolan-mirrors/grip4/issues",
+   "type": "text/html",
+   "title": "Issue tracker"
+  },
+  {
+   "rel": "about",
+   "href": "https://source.coop/portolan-mirrors/grip4",
+   "type": "text/html",
+   "title": "Hosting page on Source Cooperative"
+  }
+ ],
+ "table:columns": [
+  {
+   "name": "OBJECTID",
+   "type": "int64",
+   "description": "Feature id from the regional file geodatabase. Unique within a region file only: every region numbers its rows from 1."
+  },
+  {
+   "name": "GP_RTP",
+   "type": "int32",
+   "description": "RoadType (UNSDI-T FCLASS): 1 highways, 2 primary, 3 secondary, 4 tertiary, 5 local roads; decoded in `road_type`; the codes are listed in the collection README."
+  },
+  {
+   "name": "GP_REX",
+   "type": "int32",
+   "description": "RoadExistence (UNSDI-T OpStatus): 1 open, 2 restricted, 3 closed, 4 under construction/repair, 0 unspecified; decoded in `road_existence`; the codes are listed in the collection README."
+  },
+  {
+   "name": "GP_RAV",
+   "type": "int32",
+   "description": "RoadAvailability (UNSDI-T IsSeasonal): 1 yes (seasonal access), 2 no (all year access), 0 unspecified; decoded in `road_availability`; the codes are listed in the collection README."
+  },
+  {
+   "name": "GP_RRG",
+   "type": "int32",
+   "description": "RoadRegion: one of the publisher's 25 analysis regions (24 occur); decoded in `road_region`; the codes are listed in the collection README."
+  },
+  {
+   "name": "GP_RCY",
+   "type": "int32",
+   "description": "RoadCountry (UNSDI-T Adm0_code): the ISO 3166-1 numeric country code; decoded in `country`; the codes are listed in the collection README."
+  },
+  {
+   "name": "GP_RSE",
+   "type": "int32",
+   "description": "RoadSurface (UNSDI-T SrfTpe): 1 paved, 2 gravel, 3 dirt/sand, 4 steel, 5 wood, 6 grass, 0 unspecified; -999, 254 and null also occur and are not in the code list; decoded in `road_surface`; the codes are listed in the collection README."
+  },
+  {
+   "name": "GP_RSI",
+   "type": "int32",
+   "description": "RoadSourceId: the source dataset of the road, one of the 53 sources in the publisher's code list (54 = OpenStreetMap); decoded in `source_name`; the codes are listed in the collection README."
+  },
+  {
+   "name": "GP_RSY",
+   "type": "int32",
+   "description": "RoadYear: the year the source dataset describes (YYYY); 0 unspecified."
+  },
+  {
+   "name": "gp_gripreg",
+   "type": "int16",
+   "description": "The GRIP download region (1 to 7) the road belongs to; equals the item's `grip:region`."
+  },
+  {
+   "name": "Shape_Length",
+   "type": "float64",
+   "description": "Length from the file geodatabase, in degrees of the WGS 84 coordinates, not metres; use `length_m`."
+  },
+  {
+   "name": "length_m",
+   "type": "float64",
+   "description": "Added by this mirror: geodesic length on the WGS 84 ellipsoid, in metres (DuckDB ST_Length_Spheroid of the geometry)."
+  },
+  {
+   "name": "road_type",
+   "type": "string",
+   "description": "Added by this mirror: the code list description of `GP_RTP`."
+  },
+  {
+   "name": "road_existence",
+   "type": "string",
+   "description": "Added by this mirror: the code list description of `GP_REX`."
+  },
+  {
+   "name": "road_availability",
+   "type": "string",
+   "description": "Added by this mirror: the code list description of `GP_RAV`."
+  },
+  {
+   "name": "road_region",
+   "type": "string",
+   "description": "Added by this mirror: the code list name of `GP_RRG`."
+  },
+  {
+   "name": "road_surface",
+   "type": "string",
+   "description": "Added by this mirror: the code list description of `GP_RSE`; null for values the code list does not have (-999, 254, null)."
+  },
+  {
+   "name": "country",
+   "type": "string",
+   "description": "Added by this mirror: the country name the code list gives for `GP_RCY`; null for codes it does not list."
+  },
+  {
+   "name": "source_name",
+   "type": "string",
+   "description": "Added by this mirror: the source name the code list gives for `GP_RSI` (`OpenStreetmap (OSM)` for 54)."
+  },
+  {
+   "name": "source_category",
+   "type": "string",
+   "description": "Added by this mirror: the code list category of the source: GOV, Research, NGO, UN, VMAP or VGI (OpenStreetMap)."
+  },
+  {
+   "name": "geometry",
+   "type": "binary",
+   "description": "Road centreline, MULTILINESTRING in WGS 84 longitude/latitude (OGC:CRS84)."
+  },
+  {
+   "name": "bbox",
+   "type": "struct",
+   "description": "Added by this mirror: the feature's bounding box, the GeoParquet 1.1 covering column."
+  }
+ ],
+ "table:row_count": 25758453,
+ "table:primary_geometry": "geometry"
+}

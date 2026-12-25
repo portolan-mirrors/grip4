@@ -46,7 +46,7 @@ The publisher states "GRIP4 is provided under a Creative Commons License
 (CC-0) and is free to use" on the GLOBIO download page and in the Zenodo
 record description; the Zenodo record's licence *field* says CC BY 4.0. About
 a third of the road length comes from OpenStreetMap (`GP_RSI` 54), which is
-ODbL. Keep `license: CC0-1.0 AND ODbL-1.0` on `roads`, `CC0-1.0` on
+ODbL. Keep `license: other` with the CC0 and ODbL `license` links on `roads`, `CC0-1.0` on
 `road-density`, both `license` links, the OpenStreetMap provider and the
 OpenStreetMap credit in `attribution`. `tools/sync.py` stops when the record's
 licence field or its CC-0 statement changes.
