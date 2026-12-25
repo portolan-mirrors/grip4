@@ -41,11 +41,11 @@ BASEMAP = ("https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/"
            "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}")
 R = 6378137.0
 IDS = ["roads"]
-# West, south, east, north of the render: East Africa, where GRIP4 combines
-# many government and UN sources with OpenStreetMap, at a zoom that shows
-# highways, primary and secondary roads.
+# West, south, east, north of the render: Nairobi and the Kenyan highlands,
+# at a zoom (about 7) where primary, secondary and tertiary roads are all in
+# the tiles, so the default style's road type colours show.
 FRAMES = {
-    "roads": (28.0, -12.0, 48.0, 6.0),
+    "roads": (36.0, -1.9, 37.8, -0.7),
 }
 
 
@@ -137,8 +137,8 @@ def render(cid: str, data_dir: Path, port: int, size: int) -> Path | None:
     blank = {"version": 8, "sources": {}, "layers": [white]}
     bbox = frame(*FRAMES[cid])
     image = clip(port, render_style, bbox, size)
-    # Probe at the thumbnail's own size, so at its zoom: at 256 px East Africa
-    # renders at zoom 2, where only the few highways are in the tiles.
+    # Probe at the thumbnail's own size, so at its zoom: a 256 px probe of a
+    # wide frame renders at a zoom where only the few highways are in the tiles.
     p, b = clip(port, probe, bbox, size), clip(port, blank, bbox, size)
     if hashlib.sha256(p).digest() == hashlib.sha256(b).digest() or len(p) < len(b) * 1.15:
         print(f"{cid}: gate1=FAIL probe={len(p)} blank={len(b)}; the previous thumbnail stays")

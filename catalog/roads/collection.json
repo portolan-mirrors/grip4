@@ -195,13 +195,13 @@
   "thumbnail": {
    "href": "./thumbnail.png",
    "type": "image/png",
-   "title": "GRIP4 roads: default style, East Africa",
-   "description": "Render of the default style with chiitiler (tools/thumbnail.py) over East Africa, on the Esri World Light Gray Base basemap (Esri, HERE, Garmin, OpenStreetMap contributors).",
+   "title": "GRIP4 roads: default style, Nairobi and the Kenyan highlands",
+   "description": "Render of the default style with chiitiler (tools/thumbnail.py) over Nairobi and the Kenyan highlands, on the Esri World Light Gray Base basemap (Esri, HERE, Garmin, OpenStreetMap contributors).",
    "roles": [
     "thumbnail"
    ],
-   "file:size": 203500,
-   "file:checksum": "12200299c59e8c079cc93f437a676d644181b14d76ed2866a9ab6a59572564676736"
+   "file:size": 508162,
+   "file:checksum": "122072e6a507d91ca63c706f07d881abfcc6a40737ee756003d5df369432bd9a21de"
   }
  },
  "item_assets": {

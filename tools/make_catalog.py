@@ -464,7 +464,7 @@ def roads_collection(rep: dict, up: dict, items: list[dict], mirror: dict) -> di
                       "file:checksum": "1220" + rec["files"][grip.ATTRIBUTE_XLSX]["sha256"]},
         **road_style_assets(rep),
     }
-    th = thumbnail_asset("roads", "East Africa",
+    th = thumbnail_asset("roads", "Nairobi and the Kenyan highlands",
                          "Render of the default style with chiitiler (tools/thumbnail.py)")
     if th:
         assets["thumbnail"] = th
