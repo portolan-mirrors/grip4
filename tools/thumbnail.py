@@ -41,9 +41,10 @@ BASEMAP = ("https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/"
            "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}")
 R = 6378137.0
 IDS = ["roads"]
-# West, south, east, north of the render: Nairobi and the Kenyan highlands,
-# at a zoom (about 7) where primary, secondary and tertiary roads are all in
-# the tiles, so the default style's road type colours show.
+# West, south, east, north of the render: Nairobi and the Kenyan highlands.
+# With the 5% margin and 900 px it renders at about zoom 8, where primary,
+# secondary and tertiary roads (from zoom 7) are in the tiles and local roads
+# (from zoom 9) are not, so the default style's road type colours show.
 FRAMES = {
     "roads": (36.0, -1.9, 37.8, -0.7),
 }
